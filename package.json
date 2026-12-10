@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "梯子Pro (TiziPro) — 2026–2027 梯子推荐、稳定机场评测、VPN选型与网络技术知识博客",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && pagefind --site dist",
@@ -13,10 +16,10 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/rss": "^4.0.17",
-    "@astrojs/sitemap": "^3.7.1",
-    "astro": "^6.0.0",
-    "pagefind": "^1.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "pagefind": "^1.6.0",
     "typescript": "^6.0.3"
   }
 }
