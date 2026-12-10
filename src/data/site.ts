@@ -167,6 +167,6 @@ export const FOOTER_COLUMNS = {
     { label: '更新记录', href: '/update-log/' },
     { label: '隐私政策', href: '/privacy/' },
     { label: '免责声明', href: '/disclaimer/' },
-    { label: 'Sitemap 站点地图', href: '/sitemap-index.xml' },
+    { label: 'Sitemap 站点地图', href: '/sitemap.xml' },
   ],
 };

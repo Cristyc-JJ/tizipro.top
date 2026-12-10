@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tizipro.top/sitemap-index.xml
 Sitemap: https://tizipro.top/sitemap.xml

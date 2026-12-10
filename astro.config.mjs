@@ -9,6 +9,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      xslURL: '/sitemap.xsl',
       changefreq: 'weekly',
       priority: 0.7,
       lastmod: new Date('2026-12-10'),
