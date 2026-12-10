@@ -1,0 +1,213 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import TopThreeSpotlight from '@components/TopThreeSpotlight.astro';
+import RankingTable from '@components/RankingTable.astro';
+import PlanComparisonTable from '@components/PlanComparisonTable.astro';
+import LineComparisonSection from '@components/LineComparisonSection.astro';
+import FaqSection from '@components/FaqSection.astro';
+import { getAllBrandsInFixedOrder, computeDataCompleteness } from '@data/brands';
+import { GLOBAL_FAQS } from '@data/faq';
+import { SITE } from '@data/site';
+
+const brands = getAllBrandsInFixedOrder();
+const iplcBrands = brands.filter((b) => b.lineType.includes('IPLC'));
+const ieplBrands = brands.filter((b) => b.lineType.includes('IEPL'));
+const lowEntryBrands = brands.filter((b) => (b.startingMonthlyDiscountedRef ?? b.startingMonthlyRef ?? 99) <= 18);
+const oneXMultiplierBrands = brands.filter((b) => b.trafficMultiplier.includes('1x'));
+const rankingFaqs = GLOBAL_FAQS.filter((f) => ['梯子选购', '机场品牌', '套餐价格'].includes(f.category)).slice(0, 8);
+---
+
+<BaseLayout
+  title="2026–2027梯子排行榜：最新稳定梯子推荐与高性价比机场对比｜梯子Pro"
+  description="2026–2027梯子推荐排行榜：完整展示12家机场品牌固定展示列表、重点前三推荐、稳定性与专线分类、性价比每GB成本核算、流量倍率与资料完整度透明对照。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '2026–2027梯子推荐', href: '/ladder/' }, { label: '梯子排行榜' }]} />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <span class="badge badge-brand">2026–2027 年度总榜</span>
+        <span class="badge badge-data mono">收录 12 家机场品牌</span>
+        <span class="badge badge-neutral mono">核验更新：{SITE.lastUpdated}</span>
+      </div>
+      <h1>2026–2027梯子推荐排行榜：12家机场品牌与套餐全面对比</h1>
+      <p class="lead">
+        将综合推荐按稳定性专线、高性价比、低价入门、流量倍率与全周期每 GB 成本拆分为清晰模块。严格区分“固定推荐展示顺序”“公开参数比较”与“资料完整度（0–100%）”，绝不虚构 9.8 分等主观评分或未实测跑分。
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+        <a href="#top3" class="btn btn-primary">前三重点推荐</a>
+        <a href="#full-12" class="btn btn-secondary">12 家完整榜单</a>
+        <a href="#stability-tier" class="btn btn-secondary">分类对比模块</a>
+        <a href="#price-matrix" class="btn btn-secondary">每GB成本比较器</a>
+        <a href="/ladder/ranking/best-2026-2027/" class="btn btn-ghost">阅读年度深度支柱长文 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method & Transparency -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:28px;">
+        <div class="card">
+          <div class="section-kicker" style="margin-bottom:4px;">01 / 展示顺序</div>
+          <h2 style="margin:0 0 6px;font-size:1.02rem;">固定展示序（01–12）</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">按边缘节点、极连云、光年梯及后续 9 家固定顺序呈现，不伪装成自动化测速名次。</p>
+        </div>
+        <div class="card">
+          <div class="section-kicker" style="margin-bottom:4px;">02 / 参数对比</div>
+          <h2 style="margin:0 0 6px;font-size:1.02rem;">公开字段横向对照</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">统一比较线路架构、协议、月付/年付/一次性价格、折合月价与每GB成本。</p>
+        </div>
+        <div class="card">
+          <div class="section-kicker" style="margin-bottom:4px;">03 / 资料完整度</div>
+          <h2 style="margin:0 0 6px;font-size:1.02rem;">透明 8 项完整度 %</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">基于入口、Logo、线路、协议、价格、流量、倍率、设备 8 项是否明确计算，非性能打分。</p>
+        </div>
+        <div class="card">
+          <div class="section-kicker" style="margin-bottom:4px;">04 / 零虚构红线</div>
+          <h2 style="margin:0 0 6px;font-size:1.02rem;">待核与冲突如实标注</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">未实测不写测速榜，部分未确认档位如实留空并标注待官网实时核验。</p>
+        </div>
+      </div>
+
+      <h2 id="top3" style="margin:8px 0 18px;">一、重点推荐前三家（01 边缘节点 · 02 极连云 · 03 光年梯）</h2>
+      <TopThreeSpotlight />
+    </div>
+  </section>
+
+  <!-- Full 12 Table -->
+  <section id="full-12" class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">ALL 12 RANKING TABLE · 12 家完整对比总表</div>
+          <h2 class="section-title">二、2026–2027 全部 12 家机场品牌完整清单</h2>
+        </div>
+        <a href="/brands/" class="btn btn-secondary">前往多维筛选品牌库 →</a>
+      </div>
+      <RankingTable />
+    </div>
+  </section>
+
+  <!-- Category Sub-Rankings -->
+  <section id="stability-tier" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">CATEGORY BREAKDOWN · 按核心需求拆分分类榜</div>
+          <h2 class="section-title">三、分类对比：稳定专线、低价入门、1x 倍率与资料完整度</h2>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+          <span class="badge badge-brand">IPLC 专线覆盖（{iplcBrands.length} 家）</span>
+          <h3 style="margin:10px 0 8px;">IPLC 专线 / 混合 IPLC 品牌</h3>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">适合对晚高峰跨境抖动敏感的办公、开发与高频 AI 场景。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {iplcBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="badge badge-neutral">{String(b.order).padStart(2, '0')} {b.name} ({b.lineType})</a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-accent">IEPL 专线覆盖（{ieplBrands.length} 家）</span>
+          <h3 style="margin:10px 0 8px;">IEPL 以太网专线品牌</h3>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">兼顾以太网专线抗拥堵与大流量梯度扩展，多款含 7 折优惠码。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {ieplBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="badge badge-neutral">{String(b.order).padStart(2, '0')} {b.name}</a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-data">低价入门（≤ ¥18/月含折后 · {lowEntryBrands.length} 家）</span>
+          <h3 style="margin:10px 0 8px;">低门槛月付 / 折后 15–18 元档</h3>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">适合学生党、轻度用户与新手先月付低成本实测本地宽带表现。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {lowEntryBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="badge badge-neutral">
+                {b.name} · ¥{(b.startingMonthlyDiscountedRef ?? b.startingMonthlyRef)?.toFixed(b.startingMonthlyDiscountedRef ? 2 : 0)}起
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-brand">明确标注 1x 流量倍率（{oneXMultiplierBrands.length} 家）</span>
+          <h3 style="margin:10px 0 8px;">1x 透明倍率梯队</h3>
+          <p style="margin:0 0 12px;font-size:0.88rem;color:var(--ink-secondary);">标称流量与实际扣除 1:1 对应，其余品牌倍率需登录后在官网核验。</p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            {oneXMultiplierBrands.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="badge badge-neutral">{b.name} · {b.trafficMultiplier}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h3 style="margin:0 0 12px;">12 家品牌公开资料完整度一览（8 项核心字段占比）</h3>
+        <div class="grid-4">
+          {brands.map((b) => {
+            const c = computeDataCompleteness(b);
+            return (
+              <a href={`/brands/${b.slug}/`} style="display:block;padding:10px 12px;border-radius:8px;background:var(--bg-subtle);border:1px solid var(--border);color:inherit;">
+                <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.86rem;">
+                  <strong>{b.name}</strong>
+                  <span class="mono data-highlight">{c.score}%</span>
+                </div>
+                <div style="height:6px;background:var(--border);border-radius:999px;margin-top:6px;overflow:hidden;">
+                  <div style={`height:100%;width:${c.score}%;background:var(--data);`}></div>
+                </div>
+                <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:4px;">已明确 {c.filled}/{c.total} 项</div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <LineComparisonSection />
+    </div>
+  </section>
+
+  <!-- Plan Comparison Calculator -->
+  <section id="price-matrix" class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">COST PER GB CALCULATOR · 交互式套餐价格比较</div>
+          <h2 class="section-title">四、12 家完整套餐折合月价与每 GB 成本比较器</h2>
+        </div>
+      </div>
+      <PlanComparisonTable />
+    </div>
+  </section>
+
+  <!-- FAQ & Further Reading -->
+  <section class="section">
+    <div class="container">
+      <h2 style="margin:0 0 16px;">五、排行榜常见问题 FAQ</h2>
+      <FaqSection items={rankingFaqs} includeSchema={true} />
+
+      <div style="margin-top:36px;">
+        <h2 style="margin:0 0 16px;">六、延伸阅读</h2>
+        <div class="grid-3">
+          <a href="/ladder/ranking/best-2026-2027/" class="card card-hover" style="display:block;color:inherit;">
+            <strong style="color:var(--ink);">2026–2027 年度梯子推荐深度支柱指南</strong>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-muted);">10 维评估方法论、底层协议原理与 7 大避坑清单</p>
+          </a>
+          <a href="/ladder/dedicated-line/" class="card card-hover" style="display:block;color:inherit;">
+            <strong style="color:var(--ink);">IPLC / IEPL 专线梯子专题</strong>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-muted);">深入对比专线与 BGP 中转的真实差异</p>
+          </a>
+          <a href="/faq/" class="card card-hover" style="display:block;color:inherit;">
+            <strong style="color:var(--ink);">梯子Pro 40 问完整 FAQ 中心</strong>
+            <p style="margin:6px 0 0;font-size:0.86rem;color:var(--ink-muted);">8 大分类全覆盖，快速解答选购与排障疑问</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

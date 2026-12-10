@@ -1,0 +1,70 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { KEYWORD_LEDGER } from '@data/keywords';
+---
+
+<BaseLayout
+  title="关于梯子Pro (TiziPro)｜品牌理念、独立评测原则与内容规范"
+  description="了解梯子Pro (tizipro.top) 的品牌定位、10 维梯子评估方法论、零虚构数据底线、内容纠错机制与全站专题规划。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于梯子Pro' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">ABOUT TIZIPRO · 关于我们</div>
+      <h1>关于梯子Pro（TiziPro）：选对梯子，连接更稳定</h1>
+      <p class="lead">
+        梯子Pro（tizipro.top）是一个专注于 2026–2027 梯子推荐、网络线路科普、客户端配置教程与故障排查的独立中文技术媒体平台。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:900px;">
+      <h2>一、我们的定位与核心价值</h2>
+      <p>
+        “Pro”代表<strong>专业、精选、实用与深度</strong>。面对市面上真假难辨的“无限流量”“99.9%可用”“千兆专线”营销话术，我们希望建立一套透明、可复核的技术评估框架，帮助用户真正理解底层线路（IPLC / IEPL / BGP）、流量倍率核算、客户端安全配置以及常见网络排障方法。
+      </p>
+
+      <h2>二、四条不可逾越的编辑底线</h2>
+      <ul>
+        <li><strong>绝不复制第三方榜单或原文</strong>：全站视觉、图解、文章与数据库结构均独立原创建设。</li>
+        <li><strong>绝不虚构品牌、价格或评分</strong>：在未获得可核验的真实品牌资料与实测记录前，不编造 TOP 10 榜单、不伪造优惠码、不杜撰“零丢包”等未经证实的指标。</li>
+        <li><strong>明确区分示意图与实测图</strong>：技术原理图明确标注为结构示意图，绝不冒充真实测速截图。</li>
+        <li><strong>以用户风险控制为先</strong>：持续提醒新手优先月付试错、保护订阅链接安全、警惕低价年付超卖与免费节点隐私风险。</li>
+      </ul>
+
+      <h2 id="keyword-ledger">三、全站专题架构与内容映射台账</h2>
+      <p>
+        梯子Pro 的每个专题页面都对应独立的用户搜索意图与知识边界，杜绝重复内容与内部同质化竞争。当前核心专题布局如下（共 {KEYWORD_LEDGER.length} 个主专题入口）：
+      </p>
+    </div>
+
+    <div class="container" style="margin-top:20px;">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>页面 URL</th>
+              <th>核心主题词</th>
+              <th>搜索意图</th>
+              <th>覆盖长尾语义</th>
+              <th>状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {KEYWORD_LEDGER.map((row) => (
+              <tr>
+                <td><a href={row.url} class="mono">{row.url}</a></td>
+                <td><strong>{row.primaryKeyword}</strong></td>
+                <td><span class="badge badge-neutral">{row.searchIntent}</span></td>
+                <td style="font-size:0.84rem;color:var(--ink-muted);">{row.secondaryKeywords.join(' / ')}</td>
+                <td><span class="badge badge-brand">{row.status}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

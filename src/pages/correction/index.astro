@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="内容纠错与资料核验反馈（Correction）｜梯子Pro TiziPro"
+  description="发现梯子Pro 站内品牌套餐价格变化、客户端教程步骤过期或技术表述误差？了解我们的内容纠错与限时核验修正流程。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于我们', href: '/about/' }, { label: '内容纠错' }]} />
+      <div class="badge badge-amber" style="margin-top:14px;">E-E-A-T · CORRECTION POLICY</div>
+      <h1>内容纠错与资料反馈通道</h1>
+      <p class="lead">
+        梯子Pro 欢迎读者与技术社区指出任何过时的套餐价格、优惠码变动、客户端界面差异或技术说明疏漏。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:880px;">
+      <h2>可提交纠错的内容类型</h2>
+      <ul>
+        <li>12 家收录品牌的月付/年付/一次性套餐价格、流量额度、倍率或优惠码发生变动；</li>
+        <li>Clash Verge Rev、Mihomo、Shadowrocket、sing-box、v2rayN 新版本配置语法或菜单变更；</li>
+        <li>线路架构（IPLC / IEPL / BGP）或测速命令中的技术表述需进一步严谨化；</li>
+        <li>站内链接失效、图片异常或移动端排版问题。</li>
+      </ul>
+      <h2>核验与处理规范</h2>
+      <p>
+        核实有效后，编辑部将在第一时间更新对应数据文件（<code>src/data/brands.ts</code> 或文章 Markdown），刷新页面 <code>updatedAt</code> / <code>lastVerified</code> 时间戳，并在<a href="/update-log/">全站更新日志</a>中留痕。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

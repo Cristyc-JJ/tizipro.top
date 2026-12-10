@@ -1,0 +1,27 @@
+---
+import TopicHubPage from '@components/TopicHubPage.astro';
+---
+
+<TopicHubPage
+  title="AI工具梯子推荐（2026–2027）：ChatGPT、Gemini 与 Claude 节点选区指南｜梯子Pro"
+  description="针对 ChatGPT、Gemini、Claude 与海外 AI 编程工具的梯子选型专题，解析支持地区、出口 IP 风控、固定分流规则与客户端配置方法。"
+  h1="2026–2027 AI 工具梯子推荐：ChatGPT、Gemini 与 Claude 节点指南"
+  badge="AI 网络专题 · ChatGPT / Gemini / Claude"
+  lead="AI 工具的痛点往往不是带宽不够，而是出口地区受限、共享脏 IP 触发验证码死循环，或客户端自动切节点导致账号风控。"
+  answerFirst="使用 ChatGPT、Claude 或 Gemini 时，请遵守三项原则：① 避开受服务条款限制的地区（如部分 AI 服务限制香港节点），优先选择日本、新加坡、台湾或美国西海岸节点；② 在 Clash Verge Rev 或 Shadowrocket 中为 AI 域名单独建立策略组并手动固定单一节点；③ 梯子Pro 不保证任何节点对 AI 平台永久解锁，请以实际测试为准。"
+  crumbs={[{ label: '2026–2027梯子推荐', href: '/ladder/' }, { label: 'AI工具梯子' }]}
+  criteriaTitle="AI 场景选梯子与配置 6 条铁律"
+  criteria={[
+    { title: '优先支持地区覆盖全的服务', detail: '确认所选品牌在日本、新加坡、台湾与美国均提供多组独立节点，方便某一落地风控升高时同区切换。' },
+    { title: '禁用 AI 分组的自动测速切换', detail: 'URL-Test 自动切换会在几分钟内把 IP 从日本跳到美国，极易触发 AI 平台异常登录风控。' },
+    { title: '远离公开免费共享节点', detail: '免费节点往往被大量脚本高频请求，出口 IP 污染严重，登录付费 AI 账号风险极高。' },
+    { title: '低抖动比极限带宽更重要', detail: 'AI 流式对话与 IDE 代码补全依赖长连接与低延迟抖动，晚高峰稳定的 IPLC/IEPL 专线体验更顺滑。' },
+    { title: '命令行与 IDE 需开启 TUN 模式', detail: '使用 Claude Code、Cursor、GitHub Copilot 或 API 调试时，建议在 Clash Verge Rev 中开启 TUN 模式确保终端流量正常分流。' },
+    { title: '动态观察风控变化', detail: 'AI 平台风控策略会随时更新，建议同时保留一条不同上游的按量备用线路以备不时之需。' },
+  ]}
+  relatedLinks={[
+    { label: 'ChatGPT 梯子节点选择深度文章', href: '/articles/chatgpt-ladder-node-guide/', desc: '五大地区横向对比与防风控细节' },
+    { label: 'Gemini 与 Claude 网络连接指南', href: '/articles/gemini-claude-network-guide/', desc: '多 AI 工具规则分流配置实战' },
+    { label: 'Clash Verge Rev 分流教程', href: '/articles/clash-verge-rev-guide/', desc: '手把手配置 AI 独立固定策略组' },
+  ]}
+/>

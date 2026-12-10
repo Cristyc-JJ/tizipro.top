@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" fill="none">
+  <rect width="960" height="400" rx="18" fill="#0F172A"/>
+  <text x="36" y="46" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700">节点质量核心指标图解：RTT 延迟、TTFB、抖动与丢包率</text>
+  <text x="36" y="72" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">梯子Pro 节点测速指标概念示意图 · 理解为什么低 Ping 不等于不卡顿</text>
+
+  <g transform="translate(36, 98)">
+    <!-- Card 1: RTT -->
+    <rect width="206" height="264" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="20" y="34" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">01 / RTT</text>
+    <text x="20" y="60" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">往返延迟</text>
+    <line x1="20" y1="126" x2="186" y2="126" stroke="#2DD4BF" stroke-width="3"/>
+    <circle cx="30" cy="126" r="6" fill="#2DD4BF"/>
+    <circle cx="176" cy="126" r="6" fill="#38BDF8"/>
+    <text x="103" y="114" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="11">Client ↔ Server</text>
+    <text x="20" y="168" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="13">数据包往返一次耗时。</text>
+    <text x="20" y="192" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">影响点击响应与交互感，</text>
+    <text x="20" y="212" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">受物理距离与路由影响。</text>
+    <rect x="20" y="228" width="166" height="22" rx="6" fill="#0F2937"/>
+    <text x="103" y="243" text-anchor="middle" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="11">近距离节点通常更低</text>
+
+    <!-- Card 2: TTFB -->
+    <rect x="226" width="206" height="264" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="246" y="34" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">02 / TTFB</text>
+    <text x="246" y="60" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">首字节响应</text>
+    <rect x="246" y="106" width="54" height="26" rx="5" fill="#1D4ED8"/>
+    <rect x="304" y="106" width="54" height="26" rx="5" fill="#0F766E"/>
+    <rect x="362" y="106" width="50" height="26" rx="5" fill="#334155"/>
+    <text x="273" y="123" text-anchor="middle" fill="#FFF" font-size="10">TCP</text>
+    <text x="331" y="123" text-anchor="middle" fill="#FFF" font-size="10">TLS</text>
+    <text x="387" y="123" text-anchor="middle" fill="#FFF" font-size="10">1st B</text>
+    <text x="246" y="168" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="13">发起请求到收到首字节。</text>
+    <text x="246" y="192" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">涵盖 DNS、TCP、TLS</text>
+    <text x="246" y="212" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">及目标服务器处理耗时。</text>
+    <rect x="246" y="228" width="166" height="22" rx="6" fill="#0F2937"/>
+    <text x="329" y="243" text-anchor="middle" fill="#93C5FD" font-family="Noto Sans SC, sans-serif" font-size="11">决定网页打开"快慢感"</text>
+
+    <!-- Card 3: Jitter -->
+    <rect x="452" width="206" height="264" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="472" y="34" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">03 / JITTER</text>
+    <text x="472" y="60" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">网络抖动</text>
+    <path d="M472 132 L496 106 L520 138 L544 96 L568 134 L592 110 L616 128 L638 116" stroke="#FBBF24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="472" y="168" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="13">连续延迟的波动幅度。</text>
+    <text x="472" y="192" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">抖动大时会出现语音断续、</text>
+    <text x="472" y="212" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">AI 流式输出卡顿的现象。</text>
+    <rect x="472" y="228" width="166" height="22" rx="6" fill="#0F2937"/>
+    <text x="555" y="243" text-anchor="middle" fill="#FDE68A" font-family="Noto Sans SC, sans-serif" font-size="11">晚高峰最能暴露抖动</text>
+
+    <!-- Card 4: Packet Loss -->
+    <rect x="678" width="210" height="264" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="698" y="34" fill="#FB7185" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">04 / LOSS</text>
+    <text x="698" y="60" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="700">丢包率</text>
+    <g transform="translate(698, 108)">
+      <rect width="26" height="24" rx="4" fill="#10B981"/>
+      <rect x="34" width="26" height="24" rx="4" fill="#10B981"/>
+      <rect x="68" width="26" height="24" rx="4" fill="#E11D48" stroke="#FDA4AF" stroke-dasharray="3 2"/>
+      <rect x="102" width="26" height="24" rx="4" fill="#10B981"/>
+      <rect x="136" width="26" height="24" rx="4" fill="#E11D48" stroke="#FDA4AF" stroke-dasharray="3 2"/>
+    </g>
+    <text x="698" y="168" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="13">传输中未能到达的比例。</text>
+    <text x="698" y="192" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">TCP 触发重传导致吞吐骤降，</text>
+    <text x="698" y="212" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">是晚高峰卡死的主要诱因。</text>
+    <rect x="698" y="228" width="170" height="22" rx="6" fill="#0F2937"/>
+    <text x="783" y="243" text-anchor="middle" fill="#FDA4AF" font-family="Noto Sans SC, sans-serif" font-size="11">稳定性评估第一红线</text>
+  </g>
+</svg>

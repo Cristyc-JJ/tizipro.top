@@ -1,0 +1,344 @@
+---
+import {
+  getAllBrandsInFixedOrder,
+  computePlanMetrics,
+  LINE_FILTER_CATEGORIES,
+} from '@data/brands';
+
+const brands = getAllBrandsInFixedOrder();
+
+interface FlatPlanRow {
+  idx: number;
+  brandOrder: number;
+  brandName: string;
+  brandSlug: string;
+  brandLogo: string;
+  planName: string;
+  planType: string;
+  priceDisplay: string;
+  cycleDisplay: string;
+  traffic: string;
+  trafficGb: number | null;
+  multiplier: string;
+  monthlyEq: number | null;
+  costPerGb: number | null;
+  costBasis: string;
+  lineCategory: string;
+  coupon: string;
+  isConflict: boolean;
+  groupOrder: number;
+}
+
+const rows: FlatPlanRow[] = [];
+let idx = 0;
+
+for (const brand of brands) {
+  for (const plan of brand.plans) {
+    const isConflict = plan.status === 'conflict';
+    const metrics = computePlanMetrics(plan);
+    const groupOrder =
+      plan.planType === '月付梯度' ? 1 : plan.planType === '年付套餐' ? 2 : 3;
+
+    let priceDisplay = '—';
+    let cycleDisplay: string = plan.planType;
+    if (isConflict) {
+      priceDisplay = '¥89 / ¥98 (冲突待核)';
+      cycleDisplay = '年付';
+    } else if (plan.oneTime !== null) {
+      priceDisplay = `¥${plan.oneTime}`;
+      cycleDisplay = '一次性不限时';
+    } else if (plan.monthly !== null) {
+      priceDisplay =
+        brand.startingMonthlyDiscountedRef && brand.plans.length === 1
+          ? `¥${plan.monthly} (7折约¥${brand.startingMonthlyDiscountedRef.toFixed(2)})`
+          : `¥${plan.monthly}/月`;
+      const extraCycles: string[] = [];
+      if (plan.quarterly) extraCycles.push(`季¥${plan.quarterly}`);
+      if (plan.halfYearly) extraCycles.push(`半年¥${plan.halfYearly}`);
+      if (plan.yearly) extraCycles.push(`年¥${plan.yearly}`);
+      cycleDisplay = extraCycles.length > 0 ? `月付 (${extraCycles.join(' / ')})` : '月付';
+    } else if (plan.yearly !== null) {
+      priceDisplay = `¥${plan.yearly}/年`;
+      cycleDisplay = '年付';
+    }
+
+    rows.push({
+      idx: idx++,
+      brandOrder: brand.order,
+      brandName: brand.name,
+      brandSlug: brand.slug,
+      brandLogo: brand.logo,
+      planName: plan.name,
+      planType: plan.planType,
+      priceDisplay,
+      cycleDisplay,
+      traffic: plan.traffic,
+      trafficGb: metrics.trafficGb,
+      multiplier: brand.trafficMultiplier,
+      monthlyEq: isConflict ? null : metrics.monthlyEquivalent,
+      costPerGb: isConflict ? null : metrics.costPerGb,
+      costBasis: isConflict ? '冲突待核' : metrics.costBasis,
+      lineCategory: brand.lineCategory,
+      coupon: brand.coupon ?? '—',
+      isConflict,
+      groupOrder,
+    });
+  }
+}
+
+const sortedRows = rows.sort((a, b) => {
+  if (a.groupOrder !== b.groupOrder) return a.groupOrder - b.groupOrder;
+  return a.brandOrder - b.brandOrder;
+});
+---
+
+<div class="plan-comparator" data-plan-comparator>
+  <div class="comp-toolbar card">
+    <div class="comp-controls">
+      <label class="comp-select">
+        <span>套餐类型</span>
+        <select data-plan-type-filter>
+          <option value="all">全部周期（月付 → 年付 → 一次性）</option>
+          <option value="月付梯度">月付梯度</option>
+          <option value="年付套餐">年付套餐</option>
+          <option value="不限时按量">不限时一次性</option>
+          <option value="独享专线">独享专线</option>
+        </select>
+      </label>
+
+      <label class="comp-select">
+        <span>线路分类</span>
+        <select data-plan-line-filter>
+          <option value="all">全部线路</option>
+          {LINE_FILTER_CATEGORIES.map((line) => (
+            <option value={line}>{line}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="comp-select">
+        <span>排序方式</span>
+        <select data-plan-sort>
+          <option value="default">默认（月付→年付→一次性 · 品牌固定序）</option>
+          <option value="monthly-asc">折合月价：从低到高</option>
+          <option value="costgb-asc">每GB成本：从低到高</option>
+          <option value="traffic-desc">标称流量：从大到小</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="comp-formula">
+      <span>计算公式：</span>
+      <code>折合月价 = 总价 ÷ 周期月数</code>
+      <code>周期每GB = 折合月价 ÷ 月流量</code>
+      <code>一次性每GB = 一次性价格 ÷ 总流量</code>
+      <span class="comp-count">当前 <strong class="mono" data-plan-count>{sortedRows.length}</strong> 条套餐</span>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>品牌</th>
+          <th>套餐名称</th>
+          <th>参考价格</th>
+          <th>计费周期</th>
+          <th>标称流量</th>
+          <th>折合月价</th>
+          <th>每GB成本</th>
+          <th>倍率</th>
+          <th>线路</th>
+          <th>优惠码</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody data-plan-tbody>
+        {sortedRows.map((r, orderIdx) => (
+          <tr
+            data-plan-row
+            data-default-order={orderIdx}
+            data-plan-type={r.planType}
+            data-line={r.lineCategory}
+            data-monthly-eq={r.monthlyEq ?? ''}
+            data-cost-gb={r.costPerGb ?? ''}
+            data-traffic-gb={r.trafficGb ?? ''}
+          >
+            <td>
+              <a href={`/brands/${r.brandSlug}/`} class="mini-brand-cell">
+                <img src={r.brandLogo} alt={`${r.brandName} Logo`} width="24" height="24" loading="lazy" />
+                <span>{r.brandName}</span>
+              </a>
+            </td>
+            <td><strong>{r.planName}</strong></td>
+            <td class={`mono ${r.isConflict ? 'conflict-cell' : ''}`}>{r.priceDisplay}</td>
+            <td style="font-size:0.82rem;color:var(--ink-secondary);">{r.cycleDisplay}</td>
+            <td class="mono">{r.traffic}</td>
+            <td class="mono data-highlight">
+              {r.monthlyEq !== null ? `¥${r.monthlyEq.toFixed(2)}/月` : '—'}
+            </td>
+            <td class="mono">
+              {r.costPerGb !== null ? (
+                <div>
+                  <strong class="data-highlight">¥{r.costPerGb.toFixed(3)}/GB</strong>
+                  <div class="basis-note">{r.costBasis}</div>
+                </div>
+              ) : (
+                <span class="basis-note">—</span>
+              )}
+            </td>
+            <td style="font-size:0.8rem;">{r.multiplier}</td>
+            <td><span class="badge badge-neutral">{r.lineCategory}</span></td>
+            <td><code class="mono">{r.coupon}</code></td>
+            <td><a href={`/brands/${r.brandSlug}/`} style="white-space:nowrap;font-weight:700;">详情 →</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .comp-toolbar {
+    margin-bottom: 16px;
+    padding: 16px 18px;
+  }
+
+  .comp-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .comp-select {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .comp-select select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-family: inherit;
+  }
+
+  .comp-formula {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+
+  .comp-formula code {
+    font-family: var(--font-mono);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 5px;
+    color: var(--data-soft-ink);
+  }
+
+  .comp-count {
+    margin-left: auto;
+    color: var(--ink-secondary);
+  }
+
+  .mini-brand-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .mini-brand-cell img {
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #fff;
+    object-fit: contain;
+  }
+
+  .conflict-cell {
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  .basis-note {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    font-family: var(--font-sans);
+  }
+
+  @media (max-width: 820px) {
+    .comp-controls {
+      grid-template-columns: 1fr;
+    }
+    .comp-count {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-plan-comparator]').forEach((root) => {
+    const typeEl = root.querySelector('[data-plan-type-filter]') as HTMLSelectElement | null;
+    const lineEl = root.querySelector('[data-plan-line-filter]') as HTMLSelectElement | null;
+    const sortEl = root.querySelector('[data-plan-sort]') as HTMLSelectElement | null;
+    const tbody = root.querySelector('[data-plan-tbody]');
+    const countEl = root.querySelector('[data-plan-count]');
+    if (!tbody) return;
+
+    const allRows = Array.from(tbody.querySelectorAll('[data-plan-row]')) as HTMLTableRowElement[];
+
+    function updateTable() {
+      const typeVal = typeEl?.value || 'all';
+      const lineVal = lineEl?.value || 'all';
+      const sortVal = sortEl?.value || 'default';
+
+      const sorted = [...allRows].sort((a, b) => {
+        if (sortVal === 'monthly-asc') {
+          const av = a.dataset.monthlyEq ? Number(a.dataset.monthlyEq) : Number.POSITIVE_INFINITY;
+          const bv = b.dataset.monthlyEq ? Number(b.dataset.monthlyEq) : Number.POSITIVE_INFINITY;
+          return av - bv;
+        }
+        if (sortVal === 'costgb-asc') {
+          const av = a.dataset.costGb ? Number(a.dataset.costGb) : Number.POSITIVE_INFINITY;
+          const bv = b.dataset.costGb ? Number(b.dataset.costGb) : Number.POSITIVE_INFINITY;
+          return av - bv;
+        }
+        if (sortVal === 'traffic-desc') {
+          const av = a.dataset.trafficGb ? Number(a.dataset.trafficGb) : -1;
+          const bv = b.dataset.trafficGb ? Number(b.dataset.trafficGb) : -1;
+          return bv - av;
+        }
+        return Number(a.dataset.defaultOrder) - Number(b.dataset.defaultOrder);
+      });
+
+      let visible = 0;
+      sorted.forEach((row) => {
+        const matchType = typeVal === 'all' || row.dataset.planType === typeVal;
+        const matchLine = lineVal === 'all' || row.dataset.line === lineVal;
+        row.hidden = !(matchType && matchLine);
+        if (!row.hidden) visible++;
+        tbody!.appendChild(row);
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+    }
+
+    [typeEl, lineEl, sortEl].forEach((el) => el?.addEventListener('change', updateTable));
+  });
+</script>

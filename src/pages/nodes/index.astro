@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="节点测速与线路知识中心：延迟、丢包率、抖动与 IPLC/BGP 图解｜梯子Pro"
+  description="学习如何科学测试梯子节点速度与晚高峰稳定性，看懂 RTT 延迟、TTFB 首字节时间、网络抖动、丢包率以及 IPLC、IEPL、BGP 线路架构原理。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '节点测速' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">节点测速与线路知识 · Network Diagnostics</div>
+      <h1>节点测速与跨境线路知识中心</h1>
+      <p class="lead">
+        客户端里显示的“35ms”并不能直接证明节点好用。掌握 RTT、TTFB、抖动、丢包率与晚高峰测试方法，才能看穿营销话术，选出真正顺滑的节点。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="margin-bottom:32px;">
+        <img
+          src="/images/diagrams/latency-jitter-loss.svg"
+          alt="RTT 延迟、TTFB、抖动与丢包率核心指标图解"
+          width="960"
+          height="400"
+          style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);"
+        />
+        <img
+          src="/images/diagrams/iplc-vs-iepl.svg"
+          alt="IPLC / IEPL 专线与 BGP 中转线路架构对比示意图"
+          width="960"
+          height="440"
+          style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);"
+        />
+      </div>
+
+      <h2>节点质量 6 大核心指标与实操判断表</h2>
+      <div class="table-wrap" style="margin:18px 0 34px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>指标名称</th>
+              <th>技术含义</th>
+              <th>常见测量方法</th>
+              <th>对实际体验的影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>RTT（往返延迟）</strong></td>
+              <td>数据包从本地到目标再返回的总耗时</td>
+              <td>TCPing / 客户端延迟测试</td>
+              <td>影响点击响应、SSH 敲字跟手度与实时交互</td>
+            </tr>
+            <tr>
+              <td><strong>TTFB（首字节时间）</strong></td>
+              <td>发出 HTTP 请求到收到第一个响应字节耗时</td>
+              <td>浏览器 DevTools / <code>curl -w</code></td>
+              <td>最真实反映网页与 AI 界面“秒开”或“转圈”体感</td>
+            </tr>
+            <tr>
+              <td><strong>Packet Loss（丢包率）</strong></td>
+              <td>发送数据包中未能成功送达的百分比</td>
+              <td>持续 Ping / MTR / UDP 探测</td>
+              <td>超过 2%–5% 会触发 TCP 频繁重传，吞吐断崖下降</td>
+            </tr>
+            <tr>
+              <td><strong>Jitter（网络抖动）</strong></td>
+              <td>相邻数据包延迟的波动标准差</td>
+              <td>连续 50–100 次延迟采样</td>
+              <td>高抖动会导致语音会议断续、游戏瞬移、AI 输出卡顿</td>
+            </tr>
+            <tr>
+              <td><strong>单线程持续吞吐</strong></td>
+              <td>单条连接在 30 秒以上的稳定传输速率</td>
+              <td>Cloudflare Speed / 大文件下载 / 4K 码率观察</td>
+              <td>决定 YouTube 4K 缓冲、代码仓库拉取与云盘同步效率</td>
+            </tr>
+            <tr>
+              <td><strong>晚高峰可用性</strong></td>
+              <td>20:00–23:30 并发高负载下的综合表现</td>
+              <td>连续 3–7 天同节点定时抽样</td>
+              <td>区分真专线/优质中转与超卖机场的终极试金石</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>命令行自测示例（通过本地代理端口实测 TTFB）</h2>
+      <div class="prose">
+        <p>假设你的 Clash Verge Rev 本地混合代理端口为 <code>7897</code>，可以使用标准 <code>curl</code> 命令测试经过代理访问目标站点的 DNS、TCP、TLS 与首字节耗时（无需安装来路不明的第三方测速器）：</p>
+        <pre><code>curl -x http://127.0.0.1:7897 -o /dev/null -s -w "DNS: %&#123;time_namelookup&#125;s | Connect: %&#123;time_connect&#125;s | TLS: %&#123;time_appconnect&#125;s | TTFB: %&#123;time_starttransfer&#125;s | Total: %&#123;time_total&#125;s\n" https://www.cloudflare.com/cdn-cgi/trace</code></pre>
+      </div>
+
+      <div style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="/articles/node-latency-loss-jitter-guide/" class="btn btn-primary">阅读深度文章：延迟、丢包率与抖动怎么看</a>
+        <a href="/articles/iplc-vs-iepl-difference/" class="btn btn-secondary">阅读深度文章：IPLC 与 IEPL 专线区别</a>
+        <a href="/help/" class="btn btn-ghost">遇到晚高峰卡顿？前往故障排查 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

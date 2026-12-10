@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+
+const articles = await getCollection('articles');
+const knowledgeArticles = articles.filter((a) =>
+  ['线路与技术', '安全与排障', 'AI与地区节点'].includes(a.data.category)
+).slice(0, 9);
+---
+
+<BaseLayout
+  title="梯子知识与帮助中心：线路知识、协议原理、AI网络、FAQ与故障排查｜梯子Pro"
+  description="梯子Pro 知识与帮助总入口，汇聚 IPLC/IEPL/BGP 线路知识、Shadowsocks/Trojan/VLESS/Hysteria2 协议解析、AI与流媒体专题、40问FAQ及故障排查手册。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '知识与帮助' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">KNOWLEDGE & HELP CENTER · 知识与帮助中心</div>
+      <h1>梯子知识与帮助中心：从底层原理到故障排查</h1>
+      <p class="lead">
+        系统掌握线路架构、代理协议、流量倍率算法、AI/流媒体选区与 8 大高频网络故障自救方法。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-4" style="margin-bottom:40px;">
+        <a href="/nodes/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-brand">线路与测速</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">节点测速与线路原理</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">IPLC / IEPL / BGP 架构、RTT/TTFB 与丢包排查</p>
+        </a>
+        <a href="/ladder/ai/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-accent">AI & 流媒体</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">AI 与流媒体网络专题</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">ChatGPT / Gemini / Claude / Netflix 选区与防风控</p>
+        </a>
+        <a href="/faq/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-data">40 问 FAQ</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">常见问题 FAQ 中心</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">8 大分类 40 个高频问题完整直接解答</p>
+        </a>
+        <a href="/troubleshooting/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-amber">故障自救</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">故障排查中心</h2>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">全红超时、订阅更新失败、DNS 与断流诊断</p>
+        </a>
+      </div>
+
+      <h2 style="margin:0 0 18px;">精选知识库深度文章</h2>
+      <div class="grid-3">
+        {knowledgeArticles.map((art) => (
+          <ArticleCard article={art} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

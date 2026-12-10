@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import { HOT_KEYWORDS } from '@data/site';
+---
+
+<BaseLayout
+  title="站内搜索｜检索梯子推荐、线路原理、Clash教程与故障排查｜梯子Pro"
+  description="使用梯子Pro 全站静态全文检索（基于 Pagefind），快速查找 2026–2027 梯子推荐、IPLC/IEPL/BGP 线路知识、Clash 配置教程与故障排查指南。"
+  pagefindIgnore={true}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '站内搜索' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">FULL-TEXT SEARCH · Pagefind</div>
+      <h1>站内全文检索</h1>
+      <p class="lead">支持按关键词即时检索全站专题、深度文章、客户端教程、排障手册与 FAQ。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:900px;">
+      <div id="search-box" class="card" style="padding:24px;"></div>
+
+      <div style="margin-top:24px;">
+        <div style="font-size:0.86rem;font-weight:700;color:var(--ink-muted);margin-bottom:10px;">热门搜索推荐：</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          {HOT_KEYWORDS.map((kw) => (
+            <a href={kw.href} class="badge badge-neutral">{kw.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('search-box');
+      if (typeof PagefindUI !== 'undefined' && container) {
+        const ui = new PagefindUI({
+          element: '#search-box',
+          showSubResults: true,
+          showImages: false,
+          translations: {
+            placeholder: '输入关键词，如：IPLC、Clash Verge Rev、晚高峰、流量倍率、订阅失败…',
+            zero_results: '未找到与“[SEARCH_TERM]”直接匹配的内容，请尝试更换简短关键词。',
+            many_results: '共找到 [COUNT] 条与“[SEARCH_TERM]”相关的结果',
+            one_result: '找到 1 条与“[SEARCH_TERM]”相关的结果',
+            load_more: '加载更多结果',
+          },
+        });
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get('q');
+        if (q) ui.triggerSearch(q);
+      } else if (container) {
+        container.innerHTML =
+          '<p style="margin:0;color:var(--ink-muted);">Pagefind 索引将在执行 <code>npm run build</code> 后生成。生产构建或 <code>astro preview</code> 预览模式下即可体验完整静态全文搜索。</p>';
+      }
+    });
+  </script>
+</BaseLayout>

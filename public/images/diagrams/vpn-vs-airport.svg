@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" fill="none">
+  <rect width="960" height="390" rx="18" fill="#0F172A"/>
+  <text x="36" y="46" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700">传统商业 VPN 与代理机场（梯子）架构差异示意图</text>
+  <text x="36" y="72" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">梯子Pro 选型对比图解 · 明确协议层、分流机制与适用场景的本质区别</text>
+
+  <!-- Left: Commercial VPN -->
+  <rect x="36" y="98" width="430" height="258" rx="14" fill="#111C33" stroke="#3B82F6" stroke-width="1.5"/>
+  <text x="60" y="132" fill="#60A5FA" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="800">传统商业 VPN（隧道级加密）</text>
+  <text x="60" y="164" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 常见协议：WireGuard / OpenVPN / IKEv2</text>
+  <text x="60" y="194" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 流量路径：通常采用全局加密虚拟网卡（TUN）</text>
+  <text x="60" y="224" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 客户端形态：品牌专属一键客户端，开箱即用</text>
+  <text x="60" y="254" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 计费逻辑：多按设备数或时长计费，不限常规流量</text>
+  <text x="60" y="284" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 适用侧重：公共 Wi-Fi 隐私加密、海外常规合规访问</text>
+  <rect x="60" y="306" width="382" height="32" rx="8" fill="#1E293B"/>
+  <text x="251" y="327" text-anchor="middle" fill="#93C5FD" font-family="Noto Sans SC, sans-serif" font-size="12">注：部分海外商业 VPN 在复杂网络环境下连接成功率差异较大</text>
+
+  <!-- Right: Proxy Airport -->
+  <rect x="494" y="98" width="430" height="258" rx="14" fill="#111C33" stroke="#14B8A6" stroke-width="1.5"/>
+  <text x="518" y="132" fill="#2DD4BF" font-family="Noto Sans SC, sans-serif" font-size="18" font-weight="800">代理机场 / 梯子（规则分流代理）</text>
+  <text x="518" y="164" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 常见协议：Shadowsocks / Trojan / VLESS Reality / Hysteria2</text>
+  <text x="518" y="194" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 流量路径：按域名/IP 规则精细分流（国内直连、海外代理）</text>
+  <text x="518" y="224" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 客户端形态：通用开源客户端（Clash Verge Rev / Shadowrocket）</text>
+  <text x="518" y="254" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 计费逻辑：按月流量包或按量计费，注意核对节点倍率</text>
+  <text x="518" y="284" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="13">• 适用侧重：多地区精细切换、AI 工具分流、晚高峰专线稳定性</text>
+  <rect x="518" y="306" width="382" height="32" rx="8" fill="#1E293B"/>
+  <text x="709" y="327" text-anchor="middle" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="12">注：选择时需重点评估线路架构、套餐透明度与订阅安全性</text>
+</svg>

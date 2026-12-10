@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="编辑与内容审核政策（Editorial Policy）｜梯子Pro TiziPro"
+  description="了解梯子Pro (tizipro.top) 的编辑独立原则、资料核验机制、文章更新规范、零虚构测速红线与品牌展示顺序说明。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于我们', href: '/about/' }, { label: '编辑与审核政策' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">E-E-A-T · EDITORIAL POLICY</div>
+      <h1>梯子Pro 编辑与内容审核政策</h1>
+      <p class="lead">
+        梯子Pro（tizipro.top）坚持准确、透明、可复核的内容生产原则，确保每一篇指南、每一条套餐参数与每一项排障步骤均经得起读者核查。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:880px;">
+      <h2>一、内容定位与真实性红线</h2>
+      <ul>
+        <li><strong>绝不伪造测速数据：</strong>未在明确时间、地区、运营商与客户端条件下实际采集的数据，绝不以“三网实测”“99.9%在线率”“零丢包”等字样呈现。</li>
+        <li><strong>绝不虚构评分与评价：</strong>不使用虚假用户评论或误导性的 9.8 分主观打分，不伪造 Review / AggregateRating 结构化数据。</li>
+        <li><strong>绝不保证永久解锁：</strong>流媒体（Netflix、Disney+）与 AI 平台（ChatGPT、Claude、Gemini）的风控策略动态变化，本站仅讲解选区逻辑与配置方法，不做永久解锁承诺。</li>
+      </ul>
+
+      <h2>二、品牌展示顺序与客观数据严格区分</h2>
+      <p>
+        本站收录的 12 家机场品牌按照既定的推荐展示顺序（01 边缘节点第一主推，随后依次展示极连云、光年梯及后续 9 家品牌）完整呈现，以便读者系统查阅。我们明确区分<strong>品牌展示顺序</strong>、<strong>公开参数横向比较</strong>与<strong>资料完整度百分比</strong>，绝不将固定展示顺序伪装成自动化客观测速名次。
+      </p>
+
+      <h2>三、审核、更新与纠错机制</h2>
+      <p>
+        所有文章与品牌档案均标注发布日期与最近更新日期（<code>updatedAt</code> / <code>lastVerified</code>）。当客户端版本迭代、协议规范变化或品牌套餐价格调整时，编辑部将及时核验并记录至<a href="/update-log/">更新记录</a>。欢迎读者通过<a href="/correction/">内容纠错页面</a>反馈任何过时或疏漏之处。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

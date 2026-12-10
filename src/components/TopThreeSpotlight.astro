@@ -1,0 +1,400 @@
+---
+import { getTopThreeBrands, DATA_STATUS_META } from '@data/brands';
+
+const topThree = getTopThreeBrands();
+const primary = topThree[0];
+const runnersUp = topThree.slice(1, 3);
+---
+
+<div class="spotlight-wrap">
+  {primary && (
+    <article class="card primary-spotlight">
+      <div class="primary-grid">
+        <div class="primary-body">
+          <div class="spot-badges">
+            <span class="badge badge-primary-flag">01 · {primary.badge}</span>
+            <span class="badge badge-brand">{primary.lineType}</span>
+            <span class={`badge ${DATA_STATUS_META[primary.dataStatus].badgeClass}`}>
+              {DATA_STATUS_META[primary.dataStatus].label}
+            </span>
+          </div>
+
+          <div class="spot-brand-head">
+            <img
+              src={primary.logo}
+              alt={`${primary.name} ${primary.englishName} 官方 Logo`}
+              width="54"
+              height="54"
+              class="brand-logo-img"
+              loading="eager"
+            />
+            <div>
+              <h3 class="spot-title">
+                <a href={`/brands/${primary.slug}/`}>{primary.name} <span class="spot-en">{primary.englishName}</span></a>
+              </h3>
+              <p class="spot-pos">{primary.positioning}</p>
+            </div>
+          </div>
+
+          <p class="spot-intro">{primary.introduction}</p>
+
+          <div class="spot-specs">
+            <div class="spec-box">
+              <span class="spec-label">参考月付起步</span>
+              <strong class="mono spec-val">¥{primary.startingMonthlyRef}/月</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">参考主力流量</span>
+              <strong class="spec-val">120GB/月 · 200GB不限时</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">流量倍率 / 设备</span>
+              <strong class="spec-val">1x 倍率 · 不限设备</strong>
+            </div>
+            <div class="spec-box">
+              <span class="spec-label">支持协议</span>
+              <strong class="mono spec-val">{primary.protocols.join(' / ')}</strong>
+            </div>
+          </div>
+
+          {primary.coupon && (
+            <div class="coupon-row">
+              <span class="coupon-label">参考优惠码：</span>
+              <code class="mono coupon-code">{primary.coupon}</code>
+              <button type="button" class="copy-coupon-btn" data-copy={primary.coupon}>复制优惠码</button>
+              <span class="coupon-note">参考限时年付 ¥89/年，实际折扣以官网结算页为准</span>
+            </div>
+          )}
+
+          <div class="spot-actions">
+            <a href={primary.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往{primary.name}官网注册 →
+            </a>
+            <a href={`/brands/${primary.slug}/`} class="btn btn-secondary">查看完整套餐与深度介绍</a>
+          </div>
+        </div>
+
+        <a href={`/brands/${primary.slug}/`} class="primary-visual" aria-label={`查看${primary.name}品牌详情`}>
+          <img
+            src={primary.cover}
+            alt={`${primary.name} ${primary.englishName} 全线 IPLC 专线品牌封面`}
+            width="960"
+            height="440"
+            loading="eager"
+          />
+        </a>
+      </div>
+    </article>
+  )}
+
+  <div class="grid-2" style="margin-top:20px;">
+    {runnersUp.map((brand) => (
+      <article class="card card-hover runner-card">
+        <a href={`/brands/${brand.slug}/`} class="runner-cover-link">
+          <img
+            src={brand.cover}
+            alt={`${brand.name} ${brand.englishName} 品牌封面`}
+            width="960"
+            height="440"
+            loading="lazy"
+            class="runner-cover"
+          />
+        </a>
+
+        <div class="runner-body">
+          <div class="spot-badges">
+            <span class="badge badge-brand">0{brand.order} · {brand.badge}</span>
+            <span class="badge badge-neutral">{brand.lineCategory}</span>
+          </div>
+
+          <div class="spot-brand-head" style="margin-top:12px;">
+            <img
+              src={brand.logo}
+              alt={`${brand.name} ${brand.englishName} Logo`}
+              width="44"
+              height="44"
+              class="brand-logo-img"
+              loading="lazy"
+            />
+            <div>
+              <h3 class="runner-title">
+                <a href={`/brands/${brand.slug}/`}>{brand.name} <span class="spot-en">{brand.englishName}</span></a>
+              </h3>
+              <p class="spot-pos">{brand.positioning}</p>
+            </div>
+          </div>
+
+          <p class="runner-intro">{brand.introduction}</p>
+
+          <div class="runner-meta">
+            <span><strong>月付参考：</strong><span class="mono">¥{brand.startingMonthlyRef}/月起</span></span>
+            <span><strong>倍率：</strong>{brand.trafficMultiplier}</span>
+            <span><strong>协议：</strong>{brand.protocols.join(' / ')}</span>
+            {brand.coupon && (
+              <span>
+                <strong>优惠码：</strong>
+                <code class="mono">{brand.coupon}</code>
+                <button type="button" class="copy-coupon-btn inline-copy" data-copy={brand.coupon}>复制</button>
+              </span>
+            )}
+          </div>
+
+          <div class="spot-actions" style="margin-top:16px;">
+            <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">
+              前往官网 →
+            </a>
+            <a href={`/brands/${brand.slug}/`} class="btn btn-secondary" style="flex:1;">
+              完整套餐与详情
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</div>
+
+<style>
+  .primary-spotlight {
+    border: 2px solid var(--brand);
+    background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--brand-soft) 22%, var(--surface)) 100%);
+    padding: 26px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .primary-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 26px;
+    align-items: center;
+  }
+
+  .spot-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .badge-primary-flag {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .spot-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .brand-logo-img {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    object-fit: contain;
+    padding: 3px;
+    flex-shrink: 0;
+  }
+
+  .spot-title {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .spot-title a,
+  .runner-title a {
+    color: var(--ink);
+  }
+
+  .spot-title a:hover,
+  .runner-title a:hover {
+    color: var(--brand);
+  }
+
+  .spot-en {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-left: 6px;
+  }
+
+  .spot-pos {
+    margin: 4px 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .spot-intro {
+    margin: 14px 0 18px;
+    font-size: 0.95rem;
+    color: var(--ink-secondary);
+  }
+
+  .spot-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .spec-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .spec-label {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .spec-val {
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  .coupon-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border-strong);
+    margin-bottom: 18px;
+    font-size: 0.84rem;
+  }
+
+  .coupon-label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .coupon-code {
+    background: var(--surface);
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+  }
+
+  .copy-coupon-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .copy-coupon-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .inline-copy {
+    margin-left: 6px;
+    padding: 1px 7px;
+  }
+
+  .coupon-note {
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  .spot-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .primary-visual img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .runner-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .runner-cover {
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .runner-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .runner-title {
+    margin: 0;
+    font-size: 1.18rem;
+    font-weight: 800;
+  }
+
+  .runner-intro {
+    margin: 12px 0 14px;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+
+  .runner-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 960px) {
+    .primary-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .spot-specs,
+    .runner-meta {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.copy-coupon-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1500);
+      } catch {}
+    });
+  });
+</script>

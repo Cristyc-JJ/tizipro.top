@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="免责声明｜梯子Pro (tizipro.top)"
+  description="梯子Pro (tizipro.top) 免责声明：关于网络线路波动、第三方服务变动、数据核验时效与风险提示。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '免责声明' }]} />
+      <h1>免责声明</h1>
+      <p class="lead">最后更新：2026-12-10 · 请在阅读评测与选购服务前仔细了解以下声明。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:860px;">
+      <h2>1. 网络环境与服务动态性</h2>
+      <p>跨境网络路由、本地宽带运营商策略及第三方服务商的套餐价格、流量倍率与可用性均可能随时变化。本站内容按标注的“最近更新日期”力求准确，但无法保证未来任意时间点的绝对一致。</p>
+      <h2>2. 示意图与实测数据区分</h2>
+      <p>本站技术原理图解均明确标注为示意图，仅用于辅助理解网络架构与协议概念，不代表任何单一服务商的真实测速曲线。</p>
+      <h2>3. 消费风险提示</h2>
+      <p>任何第三方网络服务均存在运营变更风险。梯子Pro 强烈建议用户优先采用短周期月付试错，理性评估自身需求，自行承担与第三方服务商交易的相关风险。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="节点丢包率与网络抖动解析：晚高峰卡顿断流的真正元凶｜梯子Pro"
+  description="解析 Packet Loss 丢包率与 Jitter 网络抖动如何触发 TCP 拥塞控制与吞吐骤降，提供晚高峰丢包识别与缓解策略。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '节点测速', href: '/nodes/' }, { label: '丢包率与抖动' }]} />
+      <div class="badge badge-amber" style="margin-top:14px;">PACKET LOSS & JITTER · 稳定性第一红线</div>
+      <h1>节点丢包率与网络抖动：为什么 2% 丢包就能拖垮带宽？</h1>
+      <p class="lead">
+        高延迟只是反应慢半拍，高丢包与剧烈抖动则会直接导致网页转圈、SSH 卡死、语音会议断续和 4K 视频缓冲失败。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:900px;">
+      <h2>一、丢包如何拖垮 TCP 传输速度？</h2>
+      <p>绝大多数网页与代理隧道底层依赖 TCP 传输。一旦跨境链路上出现持续 2%–5% 的数据包丢失，TCP 拥塞控制算法会误判网络严重拥堵，主动大幅缩减发送窗口并反复等待超时重传，导致你家里即便装了千兆宽带，实际单线程下载速率也可能跌至几百 KB/s。</p>
+      <h2>二、网络抖动（Jitter）对实时体验的影响</h2>
+      <p>如果连续 10 次测量的延迟在 45ms 与 280ms 之间剧烈跳动，就属于高抖动线路。高抖动常见于晚高峰超卖入口或公网国际出口拥堵时段，最直接的表现是 AI 流式文字输出一顿一顿、在线语音卡顿掉字。</p>
+      <h2>三、排查与改善思路</h2>
+      <ul>
+        <li>优先在 20:30–22:30 晚高峰连续观察目标节点表现，而非仅凭白天测速下结论；</li>
+        <li>若客户端与服务商支持 Hysteria 2 协议，可在弱网或高丢包链路下对比其与 TCP 类协议的实际吞吐差异；</li>
+        <li>对稳定性有刚需的办公与开发场景，优先选择具备多入口冗余的 <a href="/ladder/dedicated-line/">IPLC / IEPL 专线梯子</a>。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

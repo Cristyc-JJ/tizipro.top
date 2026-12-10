@@ -1,0 +1,136 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb, { type Crumb } from '@components/Breadcrumb.astro';
+import RankingTable from '@components/RankingTable.astro';
+import FaqSection from '@components/FaqSection.astro';
+
+export interface Criterion {
+  title: string;
+  detail: string;
+}
+
+export interface TableRow {
+  cols: string[];
+}
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  badge: string;
+  lead: string;
+  answerFirst: string;
+  crumbs: Crumb[];
+  criteriaTitle: string;
+  criteria: Criterion[];
+  tableTitle?: string;
+  tableHeaders?: string[];
+  tableRows?: TableRow[];
+  relatedLinks: { label: string; href: string; desc: string }[];
+  faqs?: { question: string; answer: string }[];
+  showRanking?: boolean;
+}
+
+const {
+  title,
+  description,
+  h1,
+  badge,
+  lead,
+  answerFirst,
+  crumbs,
+  criteriaTitle,
+  criteria,
+  tableTitle,
+  tableHeaders,
+  tableRows,
+  relatedLinks,
+  faqs = [],
+  showRanking = true,
+} = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={crumbs} />
+      <div class="badge badge-brand" style="margin-top:14px;">{badge}</div>
+      <h1>{h1}</h1>
+      <p class="lead">{lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout callout-brand" style="margin-top:0;">
+        <div class="section-kicker" style="margin-bottom:4px;">ANSWER FIRST · 核心结论</div>
+        <p style="margin:0;color:var(--ink);font-size:1.02rem;font-weight:500;">{answerFirst}</p>
+      </div>
+
+      <h2 style="margin:34px 0 18px;">{criteriaTitle}</h2>
+      <div class="grid-3">
+        {criteria.map((c, idx) => (
+          <div class="card">
+            <div class="mono" style="font-size:0.78rem;font-weight:700;color:var(--brand);margin-bottom:6px;">
+              0{idx + 1}
+            </div>
+            <h3 style="margin:0 0 8px;font-size:1.05rem;">{c.title}</h3>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">{c.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      {tableTitle && tableHeaders && tableRows && (
+        <div style="margin-top:38px;">
+          <h2 style="margin:0 0 16px;">{tableTitle}</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  {tableHeaders.map((h) => <th>{h}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {tableRows.map((r) => (
+                  <tr>
+                    {r.cols.map((col, i) => (
+                      <td>{i === 0 ? <strong>{col}</strong> : col}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      <slot />
+
+      {showRanking && (
+        <div style="margin-top:42px;">
+          <h2 style="margin:0 0 14px;">相关品牌与套餐入库状态</h2>
+          <RankingTable compact={true} />
+        </div>
+      )}
+
+      {faqs.length > 0 && (
+        <div style="margin-top:42px;">
+          <h2 style="margin:0 0 16px;">本专题常见问题</h2>
+          <FaqSection items={faqs} includeSchema={true} />
+        </div>
+      )}
+
+      <div style="margin-top:42px;">
+        <h2 style="margin:0 0 16px;">延伸阅读与关联专题</h2>
+        <div class="grid-3">
+          {relatedLinks.map((link) => (
+            <a href={link.href} class="card card-hover" style="display:block;color:inherit;">
+              <h3 style="margin:0 0 6px;font-size:1rem;color:var(--ink);">{link.label}</h3>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-muted);">{link.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <defs>
+    <linearGradient id="tp-bg-l" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="48" height="48" rx="12" fill="url(#tp-bg-l)"/>
+  <path d="M18 46V20M38 44V18" stroke="#5EEAD4" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M18 25H38M18 33H38M18 41H32" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="18" cy="20" r="3.4" fill="#5EEAD4"/>
+  <circle cx="38" cy="18" r="3.4" fill="#FFFFFF"/>
+  <circle cx="38" cy="44" r="3.2" fill="#93C5FD"/>
+  <text x="66" y="34" fill="#0F172A" font-family="Noto Sans SC, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="800" letter-spacing="0.5">梯子Pro</text>
+  <text x="67" y="51" fill="#0F766E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.6">TIZIPRO.TOP</text>
+</svg>

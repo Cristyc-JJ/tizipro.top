@@ -1,0 +1,27 @@
+---
+import TopicHubPage from '@components/TopicHubPage.astro';
+---
+
+<TopicHubPage
+  title="流媒体梯子推荐（2026–2027）：Netflix、Disney+ 与 YouTube 4K 节点指南｜梯子Pro"
+  description="系统讲解 Netflix、Disney+ 与 YouTube 4K 视频播放对梯子带宽、流量倍率与出口 IP 归属的要求，说明流媒体解锁动态性与选购要点。"
+  h1="2026–2027 流媒体梯子推荐：Netflix、Disney+ 与 YouTube 节点选型"
+  badge="流媒体专题 · Netflix / Disney+ / YouTube"
+  lead="看 YouTube 4K 拼的是单线程持续吞吐与 1x 流量倍率，看 Netflix / Disney+ 则额外考验落地 IP 的版权区识别状态。"
+  answerFirst="流媒体重度用户选梯子重点看三点：① 流量额度与倍率（YouTube 4K 每小时约消耗 4–8GB，优先 1x 倍率且月流量 200GB 以上套餐）；② 晚高峰单线程持续带宽是否平稳；③ 流媒体平台会持续更新 IP 识别库，任何服务商都无法保证永久 100% 解锁，建议首月实测常用片库地区。"
+  crumbs={[{ label: '2026–2027梯子推荐', href: '/ladder/' }, { label: '流媒体梯子' }]}
+  criteriaTitle="流媒体场景选购与排障 6 大要点"
+  criteria={[
+    { title: '核算真实观影流量消耗', detail: '1080P 视频约 1.5–3GB/小时，4K 60fps 可达 5–10GB/小时；务必选 1x 倍率或大流量套餐，避免高倍率瞬间烧光额度。' },
+    { title: '区分自制剧与非自制剧', detail: 'Netflix 识别为数据中心 IP 时往往只显示自制剧；若需观看特定地区版权剧，需切换至支持对应地区解锁的落地节点。' },
+    { title: '确认分流规则未误走直连', detail: '部分客户端规则集未及时更新流媒体 CDN 域名，会导致网页能开但视频黑屏或提示地区不可用。' },
+    { title: '关注晚高峰单线程速率', detail: '打开 YouTube“详细统计信息（Stats for nerds）”观察 Connection Speed，晚高峰能稳定在 40,000 Kbps 以上即可流畅播放 4K。' },
+    { title: '多地区片库按需切换', detail: '港台地区华语字幕最全，日本地区动画片库丰富，美国地区热门美剧与新片上架最全。' },
+    { title: '电视端/盒子端部署建议', detail: 'Apple TV 可配合 Stash/Shadowrocket 或软路由 Mihomo 透明代理，提升客厅大屏观影体验。' },
+  ]}
+  relatedLinks={[
+    { label: 'Netflix 与 YouTube 梯子选择文章', href: '/articles/netflix-youtube-ladder-guide/', desc: '详细拆解各画质流量消耗与地区片库特点' },
+    { label: '大流量梯子推荐文章', href: '/articles/large-traffic-ladder-guide/', desc: '对比 300GB–1200GB 大流量梯度与每GB成本' },
+    { label: '12 家套餐每GB成本比较器', href: '/ladder/ranking/#price-matrix', desc: '按每GB成本从低到高排序筛选' },
+  ]}
+/>

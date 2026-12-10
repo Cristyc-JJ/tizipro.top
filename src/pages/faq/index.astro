@@ -1,0 +1,94 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqSection from '@components/FaqSection.astro';
+import { FAQ_CATEGORIES, GLOBAL_FAQS } from '@data/faq';
+---
+
+<BaseLayout
+  title="常见问题 FAQ（40问8大类）｜梯子选购、套餐价格、线路与客户端解答｜梯子Pro"
+  description="梯子Pro 完整 40 问 FAQ 中心，按梯子选购、机场品牌、套餐价格、线路协议、节点测速、VPN与AI、客户端与故障排查八大类提供直接清晰的答案。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '知识与帮助', href: '/knowledge/' }, { label: '常见问题 FAQ' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">FAQ 问答中心 · 8 大分类 {GLOBAL_FAQS.length} 问全收录</div>
+      <h1>梯子Pro 常见问题 FAQ：40 个高频问题完整解答</h1>
+      <p class="lead">
+        所有问题按 8 大核心场景分类，采用直接结论式解答，支持按分类即时筛选，且页面可见内容与 FAQPage 结构化数据 100% 保持一致。
+      </p>
+
+      <div class="faq-tabs" role="tablist" aria-label="FAQ 分类筛选" data-faq-tabs>
+        <button type="button" class="faq-tab active" data-faq-cat="all">全部 ({GLOBAL_FAQS.length})</button>
+        {FAQ_CATEGORIES.map((cat) => {
+          const count = GLOBAL_FAQS.filter((f) => f.category === cat).length;
+          return (
+            <button type="button" class="faq-tab" data-faq-cat={cat}>
+              {cat} ({count})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div data-faq-container>
+        <FaqSection items={GLOBAL_FAQS} includeSchema={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .faq-tab {
+    padding: 7px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-secondary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .faq-tab:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .faq-tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+</style>
+
+<script>
+  const tabs = document.querySelectorAll('[data-faq-cat]');
+  const items = document.querySelectorAll('[data-faq-container] .faq-item');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const cat = tab.getAttribute('data-faq-cat') || 'all';
+      tabs.forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      items.forEach((el) => {
+        const badge = el.querySelector('.badge');
+        const itemCat = badge?.textContent?.trim() || '';
+        const match = cat === 'all' || itemCat === cat;
+        (el as HTMLElement).hidden = !match;
+      });
+    });
+  });
+</script>

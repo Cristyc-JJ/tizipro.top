@@ -1,0 +1,168 @@
+---
+import { getAllBrandsInFixedOrder, DATA_STATUS_META } from '@data/brands';
+import JsonLd from './JsonLd.astro';
+import { SITE } from '@data/site';
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const brands = getAllBrandsInFixedOrder();
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '梯子Pro 12家机场品牌固定展示列表（2026–2027）',
+  numberOfItems: brands.length,
+  itemListElement: brands.map((brand) => ({
+    '@type': 'ListItem',
+    position: brand.order,
+    name: `${brand.name} (${brand.englishName})`,
+    url: new URL(`/brands/${brand.slug}/`, SITE.url).toString(),
+  })),
+};
+---
+
+<div class="ranking-wrap">
+  {!compact && (
+    <div class="callout callout-brand" style="margin-top:0;margin-bottom:18px;">
+      <strong>排序与资料口径说明：</strong>
+      本列表严格按照梯子Pro <strong>12 家机场品牌固定推荐展示顺序（01–12）</strong>排列，其中边缘节点（第一主推）、极连云（第二推荐）、光年梯（第三推荐）为重点推荐；该顺序为固定展示序，不代表自动化客观测速性能排名。表中价格与节点规模均为当前参考资料，冲突或待核验项已如实标注，下单前请以各品牌官网实时页面为准。
+    </div>
+  )}
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>品牌名称</th>
+          <th>线路架构</th>
+          <th>参考月付</th>
+          <th>倍率 / 节点参考</th>
+          <th>协议与优惠码</th>
+          <th>数据状态</th>
+          <th>操作入口</th>
+        </tr>
+      </thead>
+      <tbody>
+        {brands.map((brand) => {
+          const orderStr = String(brand.order).padStart(2, '0');
+          const statusMeta = DATA_STATUS_META[brand.dataStatus];
+          return (
+            <tr class={brand.order <= 3 ? 'top-row' : ''}>
+              <td>
+                <span class={`badge mono ${brand.order === 1 ? 'badge-brand' : 'badge-neutral'}`}>#{orderStr}</span>
+                {brand.badge && <div class="tier-note">{brand.badge}</div>}
+              </td>
+              <td>
+                <div class="brand-cell">
+                  <img
+                    src={brand.logo}
+                    alt={`${brand.name} ${brand.englishName} Logo`}
+                    width="36"
+                    height="36"
+                    class="brand-thumb"
+                    loading="lazy"
+                  />
+                  <div>
+                    <a href={`/brands/${brand.slug}/`} class="brand-name">{brand.name}</a>
+                    <div class="brand-sub mono">{brand.englishName}</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <strong>{brand.lineType}</strong>
+                <div class="muted-sm">{brand.deviceLimit}</div>
+              </td>
+              <td class="mono">
+                {brand.startingMonthlyRef ? `¥${brand.startingMonthlyRef}/月` : '以官网为准'}
+                {brand.startingMonthlyDiscountedRef && (
+                  <div class="discount-sm">7折约 ¥{brand.startingMonthlyDiscountedRef.toFixed(2)}</div>
+                )}
+              </td>
+              <td>
+                <div>{brand.nodeCount}</div>
+                <div class="muted-sm">倍率：{brand.trafficMultiplier}</div>
+              </td>
+              <td>
+                <div>{brand.protocols.join(' / ')}</div>
+                <div class="muted-sm">优惠码：<code class="mono">{brand.coupon ?? '—'}</code></div>
+              </td>
+              <td>
+                <span class={`badge ${statusMeta.badgeClass}`}>{statusMeta.label}</span>
+              </td>
+              <td>
+                <div class="action-col">
+                  <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm">品牌详情</a>
+                  <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">前往官网</a>
+                </div>
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <JsonLd data={itemListSchema} />
+</div>
+
+<style>
+  .top-row {
+    background: color-mix(in srgb, var(--brand-soft) 18%, var(--surface));
+  }
+
+  .tier-note {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .brand-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-thumb {
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 2px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-weight: 800;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .brand-sub,
+  .muted-sm {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .discount-sm {
+    font-size: 0.76rem;
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .action-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn-sm {
+    padding: 6px 11px;
+    font-size: 0.8rem;
+  }
+</style>

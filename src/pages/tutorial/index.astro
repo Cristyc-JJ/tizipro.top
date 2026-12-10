@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+
+const articles = await getCollection('articles');
+const tutorialArticles = articles.filter((a) =>
+  ['VPN与客户端', '安全与排障', 'AI与地区节点'].includes(a.data.category)
+);
+
+const learningPath = [
+  { step: '01', title: '梯子基础知识', desc: '理解代理机场、商业 VPN、订阅链接、节点地区与流量倍率的基本概念。' },
+  { step: '02', title: '核实官网与注册', desc: '核验官方域名真伪，使用独立密码注册，避免在钓鱼站或不明合租站下单。' },
+  { step: '03', title: '理性购买套餐', desc: '新手优先月付或按量体验，先测本地宽带晚高峰质量再考虑长期续费。' },
+  { step: '04', title: '下载正版客户端', desc: '桌面端选 Clash Verge Rev / sing-box，iOS 选 Shadowrocket，从官方仓库安装。' },
+  { step: '05', title: '导入订阅链接', desc: '复制 HTTPS 订阅 URL 粘贴至客户端配置页，完成节点列表首次拉取。' },
+  { step: '06', title: '开启规则分流', desc: '切换为 Rule（规则模式），实现国内网站直连、海外与 AI 流量自动走代理。' },
+  { step: '07', title: '按场景切换节点', desc: '日常浏览选近距离低延迟节点，AI 工具选日本/新加坡/美西等干净出口。' },
+  { step: '08', title: '订阅与账号安全', desc: '禁止泄露订阅链接，不使用不明在线订阅转换，定期重置订阅 Token。' },
+];
+---
+
+<BaseLayout
+  title="梯子使用教程与知识库：注册、订阅导入、分流配置与安全指南｜梯子Pro"
+  description="面向新手与进阶用户的梯子使用教程知识库，涵盖基础概念、套餐购买、Clash Verge Rev 与 Shadowrocket 订阅导入、规则分流与账号安全防护。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '使用教程' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">教程知识库 · Tutorials & Knowledge Base</div>
+      <h1>梯子使用教程知识库：从零上手到精细分流</h1>
+      <p class="lead">
+        按步骤建立完整的跨境网络使用知识体系，少走弯路、远离钓鱼与隐私陷阱。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>新手 8 步标准上手路径</h2>
+      <div class="grid-4" style="margin-top:18px;margin-bottom:44px;">
+        {learningPath.map((item) => (
+          <div class="card">
+            <div class="mono" style="font-size:0.8rem;font-weight:800;color:var(--brand);margin-bottom:6px;">STEP {item.step}</div>
+            <h3 style="margin:0 0 8px;font-size:1.02rem;">{item.title}</h3>
+            <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2>精选实战教程文章</h2>
+      <div class="grid-3" style="margin-top:18px;">
+        {tutorialArticles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

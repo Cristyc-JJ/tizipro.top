@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqSection from '@components/FaqSection.astro';
+---
+
+<BaseLayout
+  title="VPN选型指南（2026–2027）：传统商业VPN与代理机场深度对比｜梯子Pro"
+  description="系统解析传统商业VPN与代理机场（梯子）的协议架构、加密机制、分流模式、设备支持与隐私安全差异，帮你根据真实需求做出理性选型。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'VPN选型' }]} />
+      <div class="badge badge-accent" style="margin-top:14px;">VPN 选型专题 · VPN vs Proxy Airport</div>
+      <h1>VPN 选型指南：传统商业 VPN 与代理机场（梯子）怎么选？</h1>
+      <p class="lead">
+        不要把商业 VPN 和代理机场当成完全相同的产品。它们在底层网络模型、协议栈、分流精细度与适用网络环境上存在本质区别。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="callout callout-brand" style="margin-top:0;">
+        <div class="section-kicker" style="margin-bottom:4px;">ANSWER FIRST · 选型速断</div>
+        <p style="margin:0;color:var(--ink);">
+          如果你身处海外、主要关注<strong>公共 Wi-Fi 加密、端到端隐私隧道、跨国流媒体版权区切换与一键客户端体验</strong>，传统商业 VPN 更契合需求；如果你需要<strong>国内外精细规则分流、多地区低延迟中转/专线、晚高峰稳定连接以及 AI 工具灵活切区</strong>，基于开源客户端的代理机场（梯子）往往更具针对性。
+        </p>
+      </div>
+
+      <div style="margin:26px 0;">
+        <img
+          src="/images/diagrams/vpn-vs-airport.svg"
+          alt="传统商业 VPN 与代理机场架构差异示意图"
+          width="960"
+          height="390"
+          style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);"
+        />
+      </div>
+
+      <h2>商业 VPN 与代理机场 7 大维度深度对比</h2>
+      <div class="table-wrap" style="margin-bottom:34px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>传统商业 VPN</th>
+              <th>代理机场 / 梯子</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>网络层级</strong></td>
+              <td>网络层（L3）虚拟网卡隧道，默认接管整机流量</td>
+              <td>应用层代理为主，亦可配合 TUN 模式接管全局/UDP</td>
+            </tr>
+            <tr>
+              <td><strong>主流协议</strong></td>
+              <td>WireGuard、OpenVPN (UDP/TCP)、IKEv2/IPsec</td>
+              <td>Shadowsocks、Trojan、VLESS Reality、Hysteria2</td>
+            </tr>
+            <tr>
+              <td><strong>分流能力</strong></td>
+              <td>基础按应用分流（Split Tunneling），域名级规则较弱</td>
+              <td>支持高度灵活的域名、GeoIP、进程与规则集自动分流</td>
+            </tr>
+            <tr>
+              <td><strong>国内直连体验</strong></td>
+              <td>开启全局时访问国内网站与应用通常会明显变慢</td>
+              <td>开启 Rule 规则模式后国内直连、海外代理，几乎无感切换</td>
+            </tr>
+            <tr>
+              <td><strong>跨境抗干扰与延迟</strong></td>
+              <td>标准 VPN 协议特征较明显，在复杂跨境环境下连接率波动大</td>
+              <td>依托国内 BGP/专线入口与现代伪装协议，延迟与晚高峰可控性更高</td>
+            </tr>
+            <tr>
+              <td><strong>计费模式</strong></td>
+              <td>多为按时长订阅、不限常规流量、限制同时在线设备数</td>
+              <td>多为按月流量或按量计费，需关注节点倍率与带宽策略</td>
+            </tr>
+            <tr>
+              <td><strong>审计与隐私声明</strong></td>
+              <td>头部国际品牌常提供第三方无日志审计报告与透明法律辖区</td>
+              <td>以中小型运营团队为主，需自行评估运营透明度并始终依赖端到端 HTTPS</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>主流 VPN 协议与代理协议简明指南</h2>
+      <div class="grid-3" style="margin-bottom:36px;">
+        <div class="card">
+          <span class="badge badge-accent">VPN 协议</span>
+          <h3 style="margin:10px 0 6px;">WireGuard</h3>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">代码精简、加密现代、握手极快且省电，是目前海外商业 VPN 与企业内网组网的首选隧道协议。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent">VPN 协议</span>
+          <h3 style="margin:10px 0 6px;">OpenVPN / IKEv2</h3>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">历史悠久、跨平台兼容性强，常用于企业远程办公与传统 VPN 兜底，但协议开销大于 WireGuard。</p>
+        </div>
+        <div class="card">
+          <span class="badge badge-brand">代理协议</span>
+          <h3 style="margin:10px 0 6px;">VLESS Reality / Trojan / Hysteria2</h3>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">面向现代复杂网络环境设计的代理协议，兼顾 TLS 伪装特征、低握手开销与弱网 UDP 吞吐优化。</p>
+        </div>
+      </div>
+
+      <h2>VPN 选型常见问题</h2>
+      <FaqSection
+        items={[
+          {
+            question: '能不能同时开启商业 VPN 和 Clash 代理客户端？',
+            answer: '不建议同时开启。两者若同时接管系统代理或虚拟网卡（TUN），极易引发路由环路、DNS 冲突或彻底断网。如需切换，请先完全退出其中一个客户端。',
+          },
+          {
+            question: '商业 VPN 的“无日志政策”是否意味着绝对匿名？',
+            answer: '并非绝对匿名。VPN 仅加密你的设备到 VPN 出口服务器之间的链路，网站依然可以通过浏览器指纹、登录账号、Cookie 与支付信息识别身份。保护隐私需要结合良好账号习惯与浏览器隔离。',
+          },
+        ]}
+      />
+
+      <div style="margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="/articles/vpn-vs-airport-guide/" class="btn btn-primary">阅读深度文章：VPN 和机场有什么区别？</a>
+        <a href="/ladder/ranking/best-2026-2027/" class="btn btn-secondary">查看 2026–2027 梯子推荐排行榜</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

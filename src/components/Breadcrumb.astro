@@ -1,0 +1,81 @@
+---
+import JsonLd from './JsonLd.astro';
+import { SITE } from '@data/site';
+
+export interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const allItems: Crumb[] = [{ label: '首页', href: '/' }, ...items];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: allItems.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, SITE.url).toString() } : {}),
+  })),
+};
+---
+
+<nav aria-label="面包屑导航" class="breadcrumb">
+  <ol>
+    {allItems.map((item, index) => (
+      <li>
+        {item.href && index < allItems.length - 1 ? (
+          <a href={item.href}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<JsonLd data={breadcrumbSchema} />
+
+<style>
+  .breadcrumb ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: "/";
+    opacity: 0.5;
+  }
+
+  .breadcrumb a {
+    color: var(--ink-muted);
+  }
+
+  .breadcrumb a:hover {
+    color: var(--brand);
+  }
+
+  .breadcrumb span {
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+</style>

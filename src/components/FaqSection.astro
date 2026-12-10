@@ -1,0 +1,50 @@
+---
+import JsonLd from './JsonLd.astro';
+
+interface FaqEntry {
+  question: string;
+  answer: string;
+  category?: string;
+}
+
+interface Props {
+  items: FaqEntry[];
+  includeSchema?: boolean;
+}
+
+const { items, includeSchema = true } = Astro.props;
+
+const faqSchema =
+  includeSchema && items.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: items.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+---
+
+<div class="faq-list">
+  {items.map((item, index) => (
+    <details class="faq-item" open={index === 0}>
+      <summary>
+        <span>
+          {item.category && <span class="badge badge-neutral" style="margin-right: 8px;">{item.category}</span>}
+          {item.question}
+        </span>
+      </summary>
+      <div class="faq-answer">
+        <p style="margin: 0;">{item.answer}</p>
+      </div>
+    </details>
+  ))}
+</div>
+
+{faqSchema && <JsonLd data={faqSchema} />}

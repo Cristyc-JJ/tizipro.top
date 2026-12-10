@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" fill="none">
+  <defs>
+    <linearGradient id="cov-bg" x1="0" y1="0" x2="1200" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="60%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0F2E36"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" rx="20" fill="url(#cov-bg)"/>
+  <g opacity="0.14" stroke="#2DD4BF" stroke-width="1">
+    <path d="M0 104H1200M0 208H1200M0 312H1200M0 416H1200"/>
+    <path d="M200 0V520M400 0V520M600 0V520M800 0V520M1000 0V520"/>
+  </g>
+  <rect x="72" y="68" width="236" height="38" rx="19" fill="#0F766E" fill-opacity="0.35" stroke="#14B8A6"/>
+  <text x="190" y="92" text-anchor="middle" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="15" font-weight="700">梯子Pro · 年度核心指南</text>
+  <text x="72" y="192" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="50" font-weight="800">2026–2027 梯子推荐排行榜</text>
+  <text x="72" y="256" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="26" font-weight="500">稳定、高速、高性价比机场与 VPN 节点评估方法论与选购全指南</text>
+  <g transform="translate(72, 326)">
+    <rect width="196" height="92" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="20" y="38" fill="#2DD4BF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">10 维度</text>
+    <text x="20" y="68" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="14">晚高峰/延迟/丢包/倍率</text>
+
+    <rect x="218" width="196" height="92" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="238" y="38" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">4 大协议</text>
+    <text x="238" y="68" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="14">SS / Trojan / Reality / Hy2</text>
+
+    <rect x="436" width="196" height="92" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="456" y="38" fill="#FBBF24" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">3 类线路</text>
+    <text x="456" y="68" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="14">IPLC / IEPL / BGP 中转</text>
+
+    <rect x="654" width="214" height="92" rx="14" fill="#1E293B" stroke="#334155"/>
+    <text x="674" y="38" fill="#C4B5FD" font-family="JetBrains Mono, monospace" font-size="24" font-weight="800">0 虚构数据</text>
+    <text x="674" y="68" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="14">仅收录可核验真实资料</text>
+  </g>
+</svg>

@@ -1,0 +1,569 @@
+---
+import {
+  getAllBrandsInFixedOrder,
+  DATA_STATUS_META,
+  LINE_FILTER_CATEGORIES,
+  computeDataCompleteness,
+  getAnnualMonthlyEquivalent,
+} from '@data/brands';
+
+const brands = getAllBrandsInFixedOrder();
+const protocolOptions = ['V2Ray', 'VLESS', 'Trojan', 'Shadowsocks', 'Hysteria 2'];
+const priceOptions = [
+  { value: 'all', label: '全部预算区间' },
+  { value: 'under10', label: '年付折合 ≤ ¥10 / 月' },
+  { value: '10to20', label: '参考 ¥10–20 / 月（含折后）' },
+  { value: '20to50', label: '参考 ¥20–50 / 月' },
+  { value: 'over50', label: '含 ¥50 以上大流量/独享档' },
+];
+const trafficOptions = [
+  { value: 'all', label: '全部流量区间' },
+  { value: '小流量(<100GB)', label: '小流量 (<100GB)' },
+  { value: '主流(100-300GB)', label: '主流 (100–300GB)' },
+  { value: '大流量(500GB+)', label: '大流量 (500GB+)' },
+  { value: '不限时按量', label: '含不限时按量包' },
+];
+const planTypeOptions = [
+  { value: 'all', label: '全部计费周期' },
+  { value: '月付', label: '月付套餐' },
+  { value: '年付', label: '年付套餐' },
+  { value: '不限时一次性', label: '不限时一次性' },
+  { value: '独享专线', label: '独享专线' },
+];
+---
+
+<div class="brand-explorer" data-brand-explorer>
+  <div class="filter-panel card">
+    <div class="filter-top-row">
+      <div class="search-field">
+        <label for="brand-search-input" class="sr-only">按中文或英文名称搜索机场品牌</label>
+        <input
+          id="brand-search-input"
+          type="search"
+          placeholder="搜索品牌中文名、英文名、优惠码或线路（如：边缘节点、EdgeNova、IPLC、Hysteria）…"
+          data-filter-search
+        />
+      </div>
+      <div class="filter-summary">
+        当前显示 <strong class="mono" data-result-count>{brands.length}</strong> / {brands.length} 家品牌
+        <button type="button" class="btn btn-ghost btn-xs" data-filter-reset>重置筛选</button>
+      </div>
+    </div>
+
+    <div class="filter-selects">
+      <label class="select-group">
+        <span>线路架构</span>
+        <select data-filter-line>
+          <option value="all">全部线路类型</option>
+          {LINE_FILTER_CATEGORIES.map((line) => (
+            <option value={line}>{line}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="select-group">
+        <span>支持协议</span>
+        <select data-filter-protocol>
+          <option value="all">全部协议</option>
+          {protocolOptions.map((proto) => (
+            <option value={proto}>{proto}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="select-group">
+        <span>预算区间</span>
+        <select data-filter-price>
+          {priceOptions.map((p) => (
+            <option value={p.value}>{p.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="select-group">
+        <span>流量区间</span>
+        <select data-filter-traffic>
+          {trafficOptions.map((t) => (
+            <option value={t.value}>{t.label}</option>
+          ))}
+        </select>
+      </label>
+
+      <label class="select-group">
+        <span>计费周期</span>
+        <select data-filter-plantype>
+          {planTypeOptions.map((pt) => (
+            <option value={pt.value}>{pt.label}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="brand-grid grid-3" data-brand-grid>
+    {brands.map((brand) => {
+      const orderStr = String(brand.order).padStart(2, '0');
+      const statusMeta = DATA_STATUS_META[brand.dataStatus];
+      const completeness = computeDataCompleteness(brand);
+      const annualEq = getAnnualMonthlyEquivalent(brand);
+      const effectiveMinMonthly = brand.startingMonthlyDiscountedRef ?? brand.startingMonthlyRef ?? 0;
+      const hasOver50 = brand.plans.some((p) => (p.monthly ?? 0) >= 50);
+      const firstMonthlyPlan = brand.plans.find((p) => p.monthly !== null);
+
+      return (
+        <article
+          class="card card-hover brand-card"
+          data-brand-card
+          data-search={`${brand.name} ${brand.englishName} ${brand.lineType} ${brand.protocols.join(' ')} ${brand.coupon ?? ''}`.toLowerCase()}
+          data-line={brand.lineCategory}
+          data-protocols={brand.protocols.join('|')}
+          data-effective-monthly={effectiveMinMonthly}
+          data-annual-eq={annualEq ?? ''}
+          data-has-over50={hasOver50 ? '1' : '0'}
+          data-traffic={brand.trafficTierTags.join('|')}
+          data-plantypes={brand.planTypeTags.join('|')}
+        >
+          <a href={`/brands/${brand.slug}/`} class="brand-cover-wrap">
+            <img
+              src={brand.cover}
+              alt={`${brand.name} ${brand.englishName} 品牌封面图`}
+              width="960"
+              height="440"
+              loading="lazy"
+            />
+            <span class="order-tag mono">#{orderStr}</span>
+            {brand.badge && <span class="tier-tag">{brand.badge}</span>}
+          </a>
+
+          <div class="brand-card-body">
+            <div class="brand-head-row">
+              <img
+                src={brand.logo}
+                alt={`${brand.name} ${brand.englishName} Logo`}
+                width="42"
+                height="42"
+                class="brand-mini-logo"
+                loading="lazy"
+              />
+              <div style="min-width:0;">
+                <h3 class="brand-card-title">
+                  <a href={`/brands/${brand.slug}/`}>{brand.name}</a>
+                  <span class="brand-en-sm mono">{brand.englishName}</span>
+                </h3>
+                <div class="brand-card-line">{brand.lineType}</div>
+              </div>
+            </div>
+
+            <p class="brand-card-desc">{brand.introduction}</p>
+
+            <div class="brand-kv-list">
+              <div class="kv-item">
+                <span>月付最低参考</span>
+                <strong class="mono data-highlight">
+                  {brand.startingMonthlyDiscountedRef
+                    ? `¥${brand.startingMonthlyRef} (7折约¥${brand.startingMonthlyDiscountedRef.toFixed(2)})`
+                    : brand.startingMonthlyRef
+                      ? `¥${brand.startingMonthlyRef}/月起`
+                      : '待核验'}
+                </strong>
+              </div>
+              <div class="kv-item">
+                <span>年付折合月价</span>
+                <strong class="mono">
+                  {brand.dataStatus === 'conflict'
+                    ? '¥89/¥98 冲突待核'
+                    : annualEq !== null
+                      ? `约 ¥${annualEq.toFixed(2)}/月`
+                      : '—'}
+                </strong>
+              </div>
+              <div class="kv-item">
+                <span>月流量 / 一次性</span>
+                <strong>{firstMonthlyPlan?.traffic ?? '待核验'}{brand.oneTimeSummary ? ` · ${brand.oneTimeSummary}` : ''}</strong>
+              </div>
+              <div class="kv-item">
+                <span>倍率 / 设备数</span>
+                <strong>{brand.trafficMultiplier} · {brand.deviceLimit}</strong>
+              </div>
+              <div class="kv-item">
+                <span>协议 / 地区</span>
+                <strong>{brand.protocols.join(' / ')} · {brand.nodeCount}</strong>
+              </div>
+              <div class="kv-item">
+                <span>参考优惠码</span>
+                <span>
+                  <code class="mono" style="font-weight:800;color:var(--brand);">{brand.coupon ?? '—'}</code>
+                  {brand.coupon && (
+                    <button type="button" class="mini-copy-btn" data-copy={brand.coupon}>复制</button>
+                  )}
+                </span>
+              </div>
+            </div>
+
+            <div class="brand-status-row">
+              <span class={`badge ${statusMeta.badgeClass}`}>{statusMeta.label}</span>
+              <span class="badge badge-data mono" title="8项公开基础字段完整度，非测速评分">资料完整度 {completeness.score}%</span>
+              <span class="meta-verified mono">核验 {brand.lastVerified}</span>
+            </div>
+
+            <div class="brand-card-actions">
+              <a href={`/brands/${brand.slug}/`} class="btn btn-secondary btn-sm" style="flex:1;">品牌详情</a>
+              <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">前往官网</a>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="card empty-filter-state" data-empty-state hidden>
+    <p style="margin:0 0 10px;font-weight:700;">未找到同时满足当前筛选条件的机场品牌</p>
+    <button type="button" class="btn btn-secondary" data-filter-reset>清除筛选并查看全部 12 家品牌</button>
+  </div>
+</div>
+
+<style>
+  .filter-panel {
+    margin-bottom: 22px;
+    padding: 18px 20px;
+  }
+
+  .filter-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .search-field {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .search-field input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-family: inherit;
+  }
+
+  .filter-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+
+  .btn-xs {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+  }
+
+  .filter-selects {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+  }
+
+  .select-group select {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-family: inherit;
+  }
+
+  .brand-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-cover-wrap {
+    position: relative;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-cover-wrap img {
+    width: 100%;
+  }
+
+  .order-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(15, 23, 42, 0.84);
+    color: #ffffff;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .tier-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--brand);
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .brand-card-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .brand-head-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-mini-logo {
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 2px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand-card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 800;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .brand-card-title a {
+    color: var(--ink);
+  }
+
+  .brand-card-title a:hover {
+    color: var(--brand);
+  }
+
+  .brand-en-sm {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .brand-card-line {
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .brand-card-desc {
+    margin: 10px 0 12px;
+    font-size: 0.85rem;
+    color: var(--ink-secondary);
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .brand-kv-list {
+    display: grid;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    margin-bottom: 12px;
+    font-size: 0.78rem;
+  }
+
+  .kv-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kv-item span:first-child {
+    color: var(--ink-muted);
+    flex-shrink: 0;
+  }
+
+  .kv-item strong {
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .mini-copy-btn {
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-copy-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .brand-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .meta-verified {
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin-left: auto;
+  }
+
+  .brand-card-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-sm {
+    padding: 7px 12px;
+    font-size: 0.84rem;
+  }
+
+  .empty-filter-state {
+    text-align: center;
+    padding: 32px 20px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .filter-selects {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .filter-selects {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-brand-explorer]').forEach((root) => {
+    const searchEl = root.querySelector('[data-filter-search]') as HTMLInputElement | null;
+    const lineEl = root.querySelector('[data-filter-line]') as HTMLSelectElement | null;
+    const protoEl = root.querySelector('[data-filter-protocol]') as HTMLSelectElement | null;
+    const priceEl = root.querySelector('[data-filter-price]') as HTMLSelectElement | null;
+    const trafficEl = root.querySelector('[data-filter-traffic]') as HTMLSelectElement | null;
+    const planTypeEl = root.querySelector('[data-filter-plantype]') as HTMLSelectElement | null;
+    const countEl = root.querySelector('[data-result-count]');
+    const emptyEl = root.querySelector('[data-empty-state]') as HTMLElement | null;
+    const cards = Array.from(root.querySelectorAll('[data-brand-card]')) as HTMLElement[];
+
+    function applyFilters() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const line = lineEl?.value || 'all';
+      const proto = protoEl?.value || 'all';
+      const price = priceEl?.value || 'all';
+      const traffic = trafficEl?.value || 'all';
+      const planType = planTypeEl?.value || 'all';
+
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const searchData = card.dataset.search || '';
+        const cardLine = card.dataset.line || '';
+        const cardProtos = (card.dataset.protocols || '').split('|');
+        const effMonthly = Number(card.dataset.effectiveMonthly || 0);
+        const annualEq = card.dataset.annualEq ? Number(card.dataset.annualEq) : null;
+        const hasOver50 = card.dataset.hasOver50 === '1';
+        const cardTraffic = (card.dataset.traffic || '').split('|');
+        const cardPlans = (card.dataset.plantypes || '').split('|');
+
+        let match = true;
+        if (q && !searchData.includes(q)) match = false;
+        if (line !== 'all' && cardLine !== line) match = false;
+        if (proto !== 'all' && !cardProtos.includes(proto)) match = false;
+        if (price === 'under10' && !(annualEq !== null && annualEq <= 10)) match = false;
+        if (price === '10to20' && !(effMonthly >= 10 && effMonthly <= 20)) match = false;
+        if (price === '20to50' && !(effMonthly >= 20 && effMonthly <= 50)) match = false;
+        if (price === 'over50' && !hasOver50) match = false;
+        if (traffic !== 'all' && !cardTraffic.includes(traffic)) match = false;
+        if (planType !== 'all' && !cardPlans.includes(planType)) match = false;
+
+        card.hidden = !match;
+        if (match) visible++;
+      });
+
+      if (countEl) countEl.textContent = String(visible);
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    [searchEl, lineEl, protoEl, priceEl, trafficEl, planTypeEl].forEach((el) => {
+      el?.addEventListener('input', applyFilters);
+      el?.addEventListener('change', applyFilters);
+    });
+
+    root.querySelectorAll('[data-filter-reset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (searchEl) searchEl.value = '';
+        if (lineEl) lineEl.value = 'all';
+        if (protoEl) protoEl.value = 'all';
+        if (priceEl) priceEl.value = 'all';
+        if (trafficEl) trafficEl.value = 'all';
+        if (planTypeEl) planTypeEl.value = 'all';
+        applyFilters();
+      });
+    });
+
+    root.querySelectorAll('.mini-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.getAttribute('data-copy');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code);
+          const orig = btn.textContent;
+          btn.textContent = '已复制';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 1400);
+        } catch {}
+      });
+    });
+  });
+</script>

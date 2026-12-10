@@ -1,0 +1,306 @@
+---
+import { getBrandBySlug, getAnnualMonthlyEquivalent } from '@data/brands';
+
+const brand = getBrandBySlug('edgenova')!;
+const annualEq = getAnnualMonthlyEquivalent(brand);
+const monthlyPlan = brand.plans.find((p) => p.monthly !== null);
+const annualPlan = brand.plans.find((p) => p.yearly !== null);
+const oneTimePlan = brand.plans.find((p) => p.oneTime !== null);
+---
+
+<article class="card edgenova-card">
+  <div class="en-grid">
+    <!-- Left ~58% -->
+    <div class="en-left">
+      <div class="en-head">
+        <img
+          src={brand.logo}
+          alt={`${brand.name} ${brand.englishName} 官方 Logo`}
+          width="56"
+          height="56"
+          class="en-logo"
+          loading="eager"
+        />
+        <div>
+          <div class="en-badges">
+            <span class="badge en-flag">第一主推</span>
+            <span class="badge badge-accent">全线 IPLC 专线</span>
+          </div>
+          <h3 class="en-title">
+            <a href={`/brands/${brand.slug}/`}>
+              {brand.name} <span class="en-sub mono">{brand.englishName}</span>
+            </a>
+          </h3>
+        </div>
+      </div>
+
+      <p class="en-intro">
+        边缘节点主打全线 IPLC 专线架构，参考覆盖 200+ 全球节点并保持全系 1x 流量倍率与不限同时在线设备数，兼顾月付、限时年付及不限时一次性流量包，适合希望了解专线网络服务与不同套餐结构的用户。
+      </p>
+
+      <div class="en-specs">
+        <div class="en-spec-item">
+          <span class="en-k">月付参考价格</span>
+          <strong class="mono en-v data-highlight">
+            {monthlyPlan?.monthly ? `¥${monthlyPlan.monthly}/月` : '以官网为准'}
+          </strong>
+        </div>
+        <div class="en-spec-item">
+          <span class="en-k">限时年付参考</span>
+          <strong class="mono en-v">
+            {annualPlan?.yearly ? `¥${annualPlan.yearly}/年` : '以官网为准'}
+            {annualEq !== null ? ` (约¥${annualEq.toFixed(2)}/月)` : ''}
+          </strong>
+        </div>
+        <div class="en-spec-item">
+          <span class="en-k">月度流量 / 一次性</span>
+          <strong class="en-v">
+            {monthlyPlan?.traffic ?? '120GB/月'} · {oneTimePlan ? `${oneTimePlan.traffic} ¥${oneTimePlan.oneTime}` : '—'}
+          </strong>
+        </div>
+        <div class="en-spec-item">
+          <span class="en-k">流量倍率 / 设备限制</span>
+          <strong class="en-v">{brand.trafficMultiplier} · {brand.deviceLimit}</strong>
+        </div>
+        <div class="en-spec-item">
+          <span class="en-k">支持协议</span>
+          <strong class="mono en-v">{brand.protocols.join(' / ')}</strong>
+        </div>
+        <div class="en-spec-item">
+          <span class="en-k">节点覆盖参考</span>
+          <strong class="en-v">{brand.nodeCount}（港/日/新/台/美/欧）</strong>
+        </div>
+      </div>
+
+      {brand.coupon && (
+        <div class="en-coupon">
+          <span class="en-coupon-label">参考优惠码：</span>
+          <code class="mono en-coupon-code">{brand.coupon}</code>
+          <button type="button" class="en-copy-btn" data-copy={brand.coupon}>复制优惠码</button>
+          <span class="en-coupon-note">实际折扣以官网结算页为准</span>
+        </div>
+      )}
+
+      <div class="en-actions">
+        <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          前往边缘节点官网注册 →
+        </a>
+        <a href={`/brands/${brand.slug}/`} class="btn btn-secondary">
+          查看边缘节点完整套餐与深度介绍 →
+        </a>
+      </div>
+    </div>
+
+    <!-- Right ~42% -->
+    <a href={`/brands/${brand.slug}/`} class="en-right" aria-label="查看边缘节点 EdgeNova 完整品牌介绍">
+      <img
+        src={brand.cover}
+        alt="边缘节点 EdgeNova 全线 IPLC 专线专属品牌视觉与线路架构图"
+        width="840"
+        height="520"
+        class="en-cover"
+        loading="eager"
+      />
+    </a>
+  </div>
+</article>
+
+<style>
+  .edgenova-card {
+    border: 1.5px solid var(--brand);
+    border-radius: var(--radius-lg);
+    padding: 26px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .en-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: center;
+  }
+
+  .en-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .en-logo {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 3px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .en-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+
+  .en-flag {
+    background: var(--brand);
+    color: #ffffff;
+  }
+
+  .en-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 900;
+    line-height: 1.25;
+  }
+
+  .en-title a {
+    color: var(--ink);
+  }
+
+  .en-title a:hover {
+    color: var(--brand);
+  }
+
+  .en-sub {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--brand);
+    margin-left: 6px;
+  }
+
+  .en-intro {
+    margin: 14px 0 16px;
+    font-size: 0.94rem;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+
+  .en-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .en-spec-item {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .en-k {
+    font-size: 0.74rem;
+    color: var(--ink-muted);
+  }
+
+  .en-v {
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+
+  .en-coupon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border-strong);
+    margin-bottom: 18px;
+    font-size: 0.82rem;
+  }
+
+  .en-coupon-label {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .en-coupon-code {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    font-weight: 800;
+  }
+
+  .en-copy-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .en-copy-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .en-coupon-note {
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+  }
+
+  .en-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .en-right {
+    display: block;
+  }
+
+  .en-cover {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (max-width: 960px) {
+    .en-grid {
+      grid-template-columns: 1fr;
+    }
+    .edgenova-card {
+      padding: 20px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .en-specs {
+      grid-template-columns: 1fr;
+    }
+    .en-actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.en-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1500);
+      } catch {}
+    });
+  });
+</script>

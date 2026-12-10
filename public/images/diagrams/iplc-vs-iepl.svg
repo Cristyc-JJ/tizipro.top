@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" fill="none">
+  <rect width="960" height="440" rx="18" fill="#0F172A"/>
+  <text x="36" y="48" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700">IPLC / IEPL 专线 与 BGP 中转线路架构对比示意图</text>
+  <text x="36" y="74" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">梯子Pro 原创技术原理图解（仅展示网络传输层级与跳点差异，不代表单一服务商实测数据）</text>
+
+  <!-- Row 1: IPLC/IEPL -->
+  <rect x="36" y="102" width="888" height="134" rx="14" fill="#111C33" stroke="#0D9488" stroke-width="1.5"/>
+  <rect x="54" y="118" width="128" height="28" rx="6" fill="#0F766E"/>
+  <text x="68" y="137" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">IPLC / IEPL 专线</text>
+  <text x="196" y="137" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="13">端到端物理/以太网专线跨境 · 绕开公网国际出口拥堵 · 晚高峰抖动更小</text>
+
+  <g transform="translate(54, 160)">
+    <rect width="144" height="56" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="72" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">用户设备</text>
+    <text x="72" y="44" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="11">Clash / Mihomo</text>
+
+    <path d="M148 28H206" stroke="#2DD4BF" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <polygon points="206,23 216,28 206,33" fill="#2DD4BF"/>
+
+    <rect x="220" width="176" height="56" rx="10" fill="#1E293B" stroke="#0D9488"/>
+    <text x="308" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">国内专线入口</text>
+    <text x="308" y="44" text-anchor="middle" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="11">深港 / 沪日 / 广港入口</text>
+
+    <path d="M400 28H496" stroke="#14B8A6" stroke-width="4"/>
+    <polygon points="496,22 508,28 496,34" fill="#14B8A6"/>
+    <text x="450" y="18" text-anchor="middle" fill="#5EEAD4" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">物理/以太网专线</text>
+
+    <rect x="512" width="166" height="56" rx="10" fill="#1E293B" stroke="#0D9488"/>
+    <text x="595" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">海外落地节点</text>
+    <text x="595" y="44" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="11">HK / JP / SG / US</text>
+
+    <path d="M682 28H730" stroke="#38BDF8" stroke-width="2.5"/>
+    <polygon points="730,23 740,28 730,33" fill="#38BDF8"/>
+
+    <rect x="744" width="108" height="56" rx="10" fill="#0F2937" stroke="#38BDF8"/>
+    <text x="798" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">目标站点</text>
+    <text x="798" y="44" text-anchor="middle" fill="#7DD3FC" font-family="Noto Sans SC, sans-serif" font-size="11">AI / 流媒体</text>
+  </g>
+
+  <!-- Row 2: BGP Relay -->
+  <rect x="36" y="262" width="888" height="142" rx="14" fill="#111C33" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="54" y="278" width="128" height="28" rx="6" fill="#1D4ED8"/>
+  <text x="68" y="297" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">BGP 公网中转</text>
+  <text x="196" y="297" fill="#93C5FD" font-family="Noto Sans SC, sans-serif" font-size="13">国内多线 BGP 机房聚合接入 · 经公网跨境出口转发 · 性价比高但受公网波动影响</text>
+
+  <g transform="translate(54, 322)">
+    <rect width="144" height="56" rx="10" fill="#1E293B" stroke="#334155"/>
+    <text x="72" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">用户设备</text>
+    <text x="72" y="44" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="11">三网宽带接入</text>
+
+    <path d="M148 28H206" stroke="#60A5FA" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <polygon points="206,23 216,28 206,33" fill="#60A5FA"/>
+
+    <rect x="220" width="176" height="56" rx="10" fill="#1E293B" stroke="#2563EB"/>
+    <text x="308" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">国内 BGP 中转机房</text>
+    <text x="308" y="44" text-anchor="middle" fill="#93C5FD" font-family="Noto Sans SC, sans-serif" font-size="11">电信 / 联通 / 移动聚合</text>
+
+    <path d="M400 28H496" stroke="#F59E0B" stroke-width="3" stroke-dasharray="7 5"/>
+    <polygon points="496,22 508,28 496,34" fill="#F59E0B"/>
+    <text x="450" y="18" text-anchor="middle" fill="#FCD34D" font-family="Noto Sans SC, sans-serif" font-size="11" font-weight="700">公网国际出口</text>
+
+    <rect x="512" width="166" height="56" rx="10" fill="#1E293B" stroke="#2563EB"/>
+    <text x="595" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">海外落地节点</text>
+    <text x="595" y="44" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="11">优化线路 / 普通直连</text>
+
+    <path d="M682 28H730" stroke="#38BDF8" stroke-width="2.5"/>
+    <polygon points="730,23 740,28 730,33" fill="#38BDF8"/>
+
+    <rect x="744" width="108" height="56" rx="10" fill="#0F2937" stroke="#38BDF8"/>
+    <text x="798" y="25" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">目标站点</text>
+    <text x="798" y="44" text-anchor="middle" fill="#7DD3FC" font-family="Noto Sans SC, sans-serif" font-size="11">常规网页 / 视频</text>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="数据核验与套餐计算方法论（Data Methodology）｜梯子Pro TiziPro"
+  description="公开梯子Pro 的品牌资料核验状态定义（confirmed/reference/pending/conflict）、每GB成本计算公式、资料完整度指标与线路分类依据。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于我们', href: '/about/' }, { label: '数据核验方法论' }]} />
+      <div class="badge badge-data" style="margin-top:14px;">E-E-A-T · DATA METHODOLOGY</div>
+      <h1>梯子Pro 数据核验与套餐计算方法论</h1>
+      <p class="lead">
+        所有出现在梯子Pro 排行榜、品牌卡片与套餐比较器中的数字与状态标签，均遵循以下公开透明的计算规则与核验口径。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose" style="max-width:880px;">
+      <h2>一、统一数据状态分级</h2>
+      <ul>
+        <li><code>confirmed</code>（已核对）：已通过直接访问或官网核实确认的有效字段（如 12 家注册入口连通性、真实品牌 Logo）。</li>
+        <li><code>reference</code>（参考资料）：来源于既有整理资料的套餐、价格、协议与优惠码信息，实际结算以官网实时页面为准。</li>
+        <li><code>pending</code>（待核验）：尚未登录官网后台确认的字段（如部分品牌的完整月流量梯度、设备限制或流量倍率），页面以“—”或“待核验”如实留空。</li>
+        <li><code>conflict</code>（存在冲突）：不同来源出现不一致时单独标出，待站长或官网确认后统一收敛。</li>
+      </ul>
+
+      <h2>二、折合月价与每 GB 成本计算公式</h2>
+      <ul>
+        <li><strong>周期套餐折合月价</strong> = <code>套餐总价 ÷ 购买周期月数</code>（月付 ÷1、季付 ÷3、半年付 ÷6、年付 ÷12）。</li>
+        <li><strong>周期套餐每 GB 成本</strong> = <code>折合月价 ÷ 每月标称流量</code>。</li>
+        <li><strong>一次性不限时套餐每 GB 成本</strong> = <code>一次性总价 ÷ 总标称流量</code>（绝不与月度重置流量混为一谈，且不计算折合月价）。</li>
+        <li>缺失流量或价格字段时一律留空不强行估算。</li>
+      </ul>
+
+      <h2>三、公开资料完整度指标（0–100%）</h2>
+      <p>
+        梯子Pro 为每家品牌展示的“资料完整度 %”仅反映 8 项公开基础字段（注册入口、Logo、线路架构、支持协议、月付起步价、完整月流量档位、流量倍率、设备限制）是否已明确录入，每项占 12.5%，<strong>绝非速度或性能打分</strong>。
+      </p>
+
+      <h2>四、未来实测数据披露标准</h2>
+      <p>
+        若后续引入真实节点测速记录，每条测试必须完整标注：测试时间、测试地区、本地宽带运营商、测试客户端、目标节点地区、测试方法与实测结果，未实测绝不标记为已测速。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

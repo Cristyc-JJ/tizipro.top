@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+
+const issues = [
+  {
+    symptom: '节点全部超时（Timeout）',
+    causes: '本机系统时间偏差 > 60 秒；套餐过期或流量用尽；节点端口/域名变更未更新订阅；本地网络阻断。',
+    actions: '校准系统自动同步时间 → 核对后台余量 → 刷新订阅 → 切换手机 4G/5G 热点交叉验证。',
+    link: '/articles/nodes-timeout-troubleshooting/',
+  },
+  {
+    symptom: '订阅更新失败 / 无法导入',
+    causes: '主订阅域名在本地 DNS 无法解析；当前开启了失效的系统代理导致回环；客户端内核版本过旧。',
+    actions: '暂时关闭系统代理后重试更新 → 切换至官方备用订阅链接 → 升级 Clash Verge Rev / Mihomo 至最新版。',
+    link: '/articles/subscription-update-failed/',
+  },
+  {
+    symptom: '客户端已连接但网页打不开',
+    causes: '未开启“系统代理”或“TUN 虚拟网卡”；浏览器安装了冲突的代理插件（如 SwitchyOmega 旧配置）。',
+    actions: '检查客户端系统代理开关状态 → 停用冲突浏览器插件 → 清理系统代理环境变量后重启客户端。',
+    link: '/clash/',
+  },
+  {
+    symptom: '晚高峰速度骤降 / 频繁断流',
+    causes: '公网国际出口在 20:00–23:30 拥堵；所选热门节点并发过高；宽带运营商对特定跨网路由 QOS。',
+    actions: '切换至负载较低的非热门节点或专线节点 → 对比不同协议（如 Reality / Hysteria2）表现 → 评估升级线路架构。',
+    link: '/articles/peak-hour-congestion-analysis/',
+  },
+  {
+    symptom: 'DNS 解析异常 / 国内网站变慢',
+    causes: '使用了全局模式（Global）导致国内流量绕道海外；DNS 污染或 Fake-IP 缓存残留。',
+    actions: '切换至 Rule（规则分流模式）→ 清空本地 DNS 缓存 → 检查配置文件中国内直连 DNS 设置。',
+    link: '/clash/',
+  },
+  {
+    symptom: 'IP 地区显示与节点名不一致',
+    causes: '落地机房使用广播 IP（IP 库归属地与物理机房不同）；或目标网站读取了浏览器定位/历史 Cookie。',
+    actions: '通过多个 IP 库交叉查询出口 ASN → 清除目标网站 Cookie 或使用无痕窗口测试。',
+    link: '/nodes/',
+  },
+  {
+    symptom: 'Netflix / Disney+ 无法播放或仅显示自制剧',
+    causes: '节点出口 IP 被流媒体平台识别为数据中心代理 IP，仅开放全球版权自制剧或直接拦截。',
+    actions: '切换至标明支持对应地区流媒体解锁的落地节点，并确认规则中流媒体域名未误走直连。',
+    link: '/articles/chatgpt-ladder-node-guide/',
+  },
+  {
+    symptom: 'ChatGPT / Claude / Gemini 提示不可用或反复验证',
+    causes: '当前节点地区不在服务支持列表（如部分 AI 服务限制香港节点）；出口 IP 共享人数过多风控值高。',
+    actions: '切换至日本、新加坡、美国或台湾等支持地区且出口 IP 更干净的节点，避免短时间内频繁跨国切 IP。',
+    link: '/articles/chatgpt-ladder-node-guide/',
+  },
+];
+---
+
+<BaseLayout
+  title="梯子故障排查中心：节点超时、订阅失败、DNS与AI异常解决｜梯子Pro"
+  description="梯子Pro 故障排查中心，系统整理节点全部超时、订阅更新失败、客户端无法连接、晚高峰卡顿、DNS异常、流媒体与AI服务连接异常的逐步诊断方案。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '故障排查' }]} />
+      <div class="badge badge-amber" style="margin-top:14px;">故障排查中心 · Troubleshooting</div>
+      <h1>梯子故障排查中心：8 大高频网络异常诊断手册</h1>
+      <p class="lead">
+        遇到“全红超时”“订阅拉不下来”或“能连上但打不开网页”时，按下方症状快速定位根因，90% 的问题无需重装系统即可在 3 分钟内排查完毕。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>故障现象</th>
+              <th>常见根因</th>
+              <th>优先排查步骤</th>
+              <th>深度指南</th>
+            </tr>
+          </thead>
+          <tbody>
+            {issues.map((item) => (
+              <tr>
+                <td><strong>{item.symptom}</strong></td>
+                <td>{item.causes}</td>
+                <td>{item.actions}</td>
+                <td><a href={item.link} style="white-space:nowrap;font-weight:700;">查看详情 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

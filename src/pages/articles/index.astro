@@ -1,0 +1,55 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => new Date(b.data.updatedAt).getTime() - new Date(a.data.updatedAt).getTime()
+);
+
+const categories = [
+  '年度梯子推荐',
+  '价格与套餐',
+  '线路与技术',
+  'VPN与客户端',
+  'AI与地区节点',
+  '安全与排障',
+] as const;
+---
+
+<BaseLayout
+  title="全站文章归档｜2026–2027 梯子推荐、线路科普与客户端教程｜梯子Pro"
+  description="浏览梯子Pro 全部原创深度文章，涵盖年度梯子推荐、价格与套餐核算、IPLC/IEPL/BGP 线路技术、Clash/Shadowrocket 教程、AI节点选区与故障排查。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '文章归档' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">ARTICLES ARCHIVE · 共 {articles.length} 篇原创文章</div>
+      <h1>全站深度文章与技术指南归档</h1>
+      <p class="lead">按六大内容维度分类整理，每篇文章均围绕独立搜索意图原创撰写。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {categories.map((cat) => {
+        const list = articles.filter((a) => a.data.category === cat);
+        if (list.length === 0) return null;
+        return (
+          <div style="margin-bottom:44px;">
+            <h2 style="margin:0 0 18px;display:flex;align-items:center;gap:10px;">
+              <span>{cat}</span>
+              <span class="badge badge-neutral mono">{list.length}</span>
+            </h2>
+            <div class="grid-3">
+              {list.map((article) => (
+                <ArticleCard article={article} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

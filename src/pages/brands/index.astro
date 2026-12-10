@@ -1,0 +1,100 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import TopThreeSpotlight from '@components/TopThreeSpotlight.astro';
+import BrandFilterExplorer from '@components/BrandFilterExplorer.astro';
+import PlanComparisonTable from '@components/PlanComparisonTable.astro';
+import LineComparisonSection from '@components/LineComparisonSection.astro';
+import { BRANDS, BRAND_SCHEMA_FIELDS } from '@data/brands';
+---
+
+<BaseLayout
+  title="机场品牌数据库（12家完整收录）｜套餐价格、线路架构与官方入口｜梯子Pro"
+  description="梯子Pro 机场品牌数据库完整收录 12 家机场品牌：边缘节点、极连云、光年梯、速界、快狸、可信云、云界线、大佬云、环球梯、闪电鼠、榴莲云与神行加速，支持按线路、协议、价位与套餐筛选。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '品牌库' }]} />
+      <div class="badge badge-brand" style="margin-top: 14px;">独立机场品牌数据库 · 已收录 {BRANDS.length} 家品牌</div>
+      <h1>机场品牌数据库：12 家品牌档案、套餐价格与多维筛选</h1>
+      <p class="lead">
+        所有品牌按 01–12 固定展示顺序集中维护，统一展示线路架构、支持协议、参考月付/年付/不限时套餐、优惠码及核验状态，每家均配备独立深度详情页与官方注册入口。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin:0 0 18px;">重点推荐前三家（01 边缘节点 · 02 极连云 · 03 光年梯）</h2>
+      <TopThreeSpotlight />
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">SEARCH & FILTER · 12 家品牌实时筛选</div>
+          <h2 class="section-title">全部 12 家机场品牌搜索与筛选</h2>
+        </div>
+      </div>
+      <BrandFilterExplorer />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">FULL PLAN MATRIX · 套餐横向比较</div>
+          <h2 class="section-title">12 家品牌完整套餐价格对比（月付 → 年付 → 一次性）</h2>
+        </div>
+      </div>
+      <PlanComparisonTable />
+    </div>
+  </section>
+
+  <section class="section section-subtle">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">LINE ARCHITECTURE · 线路分类</div>
+          <h2 class="section-title">按 7 大线路架构浏览品牌</h2>
+        </div>
+      </div>
+      <LineComparisonSection />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker">DATABASE SCHEMA</div>
+          <h2 class="section-title">品牌数据库统一字段规范</h2>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>数据字段</th>
+              <th>中文名称</th>
+              <th>管理与核验规范</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRAND_SCHEMA_FIELDS.map((row) => (
+              <tr>
+                <td><code class="mono">{row.field}</code></td>
+                <td><strong>{row.label}</strong></td>
+                <td>{row.requirement}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

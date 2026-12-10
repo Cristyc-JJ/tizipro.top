@@ -1,0 +1,106 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+
+const clientMatrix = [
+  {
+    name: 'Clash Verge Rev',
+    os: 'Windows / macOS / Linux',
+    kernel: 'Mihomo (Clash.Meta)',
+    level: '桌面端主力首选',
+    features: '支持系统代理与 TUN 模式、脚本覆写、规则可视化、VLESS Reality / Hysteria2 / Trojan 全协议兼容。',
+    href: '/articles/clash-verge-rev-guide/',
+  },
+  {
+    name: 'Mihomo 内核生态',
+    os: '桌面 / 软路由 / Android',
+    kernel: 'Mihomo Core',
+    level: '核心开源引擎',
+    features: '原 Clash.Meta 演进版本，支持 Sniffer 域名嗅探、Fake-IP DNS、GEOSITE/GEOIP 精细分流。',
+    href: '/articles/clash-verge-rev-guide/',
+  },
+  {
+    name: 'Shadowrocket（小火箭）',
+    os: 'iOS / iPadOS / Apple Silicon Mac',
+    kernel: '原生轻量引擎',
+    features: 'iOS 端普及度最高，支持二维码扫码导入、连通性测试、按地区自动选优与自定义分流模块。',
+    level: 'iOS 端首选',
+    href: '/articles/shadowrocket-guide/',
+  },
+  {
+    name: 'sing-box',
+    os: '全平台（Win/Mac/iOS/Android/Linux）',
+    kernel: 'sing-box Core',
+    level: '新一代高性能框架',
+    features: '统一 JSON 配置规范、内存占用低、协议前沿，适合追求极简与全平台一致体验的进阶用户。',
+    href: '/tutorial/',
+  },
+  {
+    name: 'v2rayN',
+    os: 'Windows / Linux',
+    kernel: 'Xray / sing-box / Mihomo',
+    level: '轻量化排障利器',
+    features: '老牌 Windows 开源工具，支持多内核灵活切换与单节点精细测试，排查协议异常非常顺手。',
+    href: '/tutorial/',
+  },
+  {
+    name: 'Surge / Stash / Quantumult X',
+    os: 'iOS / macOS (Apple 生态)',
+    kernel: '商业原生内核',
+    level: 'Apple 生态进阶工具',
+    features: '提供更细粒度的网络抓包、重写、脚本自动化与极高稳定性的后台保活体验（需付费购买）。',
+    href: '/tutorial/',
+  },
+];
+---
+
+<BaseLayout
+  title="Clash专区｜Clash Verge Rev、Mihomo、Shadowrocket 与 sing-box 教程｜梯子Pro"
+  description="梯子Pro 客户端专题，全面覆盖 Clash Verge Rev、Mihomo、Shadowrocket（小火箭）、sing-box、v2rayN、Surge、Stash 与 Quantumult X 的下载、订阅导入与规则分流教程。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'Clash专区' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">客户端专区 · Clients & Subscription Hub</div>
+      <h1>Clash 与全平台梯子客户端配置专区</h1>
+      <p class="lead">
+        2026–2027 年，原版 Clash for Windows 已长期停止维护。梯子Pro 为你整理当前活跃且安全的开源与原生客户端矩阵，手把手完成订阅导入、规则分流与排障。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom:32px;">
+        <img
+          src="/images/diagrams/client-architecture.svg"
+          alt="代理客户端订阅导入与规则分流工作流"
+          width="960"
+          height="360"
+          style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);"
+        />
+      </div>
+
+      <h2>主流客户端全景对比（Windows / macOS / iOS / Android）</h2>
+      <div class="grid-3" style="margin-top:18px;margin-bottom:36px;">
+        {clientMatrix.map((c) => (
+          <div class="card card-hover" style="display:flex;flex-direction:column;">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+              <span class="badge badge-brand">{c.level}</span>
+              <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);">{c.kernel}</span>
+            </div>
+            <h3 style="margin:12px 0 4px;">{c.name}</h3>
+            <div style="font-size:0.82rem;color:var(--ink-muted);margin-bottom:10px;">支持系统：{c.os}</div>
+            <p style="margin:0 0 16px;font-size:0.9rem;color:var(--ink-secondary);flex:1;">{c.features}</p>
+            <a href={c.href} style="font-weight:700;font-size:0.88rem;">查看配置教程 →</a>
+          </div>
+        ))}
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>客户端下载安全提醒：</strong>
+        搜索引擎广告中常出现仿冒的 Clash 或 Shadowrocket 下载站，可能捆绑木马或窃取订阅链接。请务必核对 GitHub 官方开源仓库或 Apple App Store（非国区账号）正版应用，切勿从网盘不明压缩包安装。
+      </div>
+    </div>
+  </section>
+</BaseLayout>

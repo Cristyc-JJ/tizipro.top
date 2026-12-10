@@ -1,0 +1,63 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站更新记录｜梯子Pro (tizipro.top)"
+  description="记录梯子Pro (tizipro.top) 网站架构建设、专题上线、深度文章发布与品牌数据库核验的完整版本历程。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '更新记录' }]} />
+      <h1>全站更新记录（Changelog）</h1>
+      <p class="lead">透明记录梯子Pro 的每一次架构升级、文章发布与数据核验。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span class="badge badge-brand mono">v3.0.0 · Phase 03</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 10px;font-size:1.15rem;">梯子Pro V3.0 门户全面升级：三大竞品架构融合、交互式每GB计算器与 40 问 FAQ</h2>
+        <ul style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">
+          <li>完成三大参考站点深度研究并归档 5 份架构/SEO/UI 规划文档至 <code>research/</code>；</li>
+          <li>升级 V3.0 视觉系统（专业蓝 + 清爽青蓝 + 紫蓝数据强调）与 8 栏目一级导航，新增 404 页面与全局返回顶部按钮；</li>
+          <li>重构 13 屏首页与 14 模块 <code>/ladder/ranking/</code> 排行榜中心，上线折合月价/每GB成本排序比较器与 8 项公开资料完整度指标；</li>
+          <li>新增 9 个独立 SEO 专题页，将原创文章扩充至 25 篇并升级桌面端三栏媒体阅读布局，FAQ 扩充至 8 大类 40 问。</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span class="badge badge-brand mono">v1.1.0 · Phase 02</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 10px;font-size:1.15rem;">12 家机场品牌完整数据库、视觉资产与独立详情页上线</h2>
+        <ul style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">
+          <li>导入全部 12 家品牌固定顺序数据源（边缘节点第一主推、极连云第二推荐、光年梯第三推荐及速界至神行加速），统一维护于 <code>src/data/brands.ts</code>；</li>
+          <li>完成 12 个真实品牌 Logo（WebP）、12 张独立品牌封面与 12 张专属线路架构图解；</li>
+          <li>升级首页重点推荐板块、12 家完整列表、多维实时搜索筛选器、月付/年付/一次性套餐横向对比表与 7 大线路架构分类对比；</li>
+          <li>生成 12 个差异化独立品牌详情页（<code>/brands/edgenova/</code> 至 <code>/brands/shenxing/</code>），同步独立 SEO Meta、Article 与 FAQPage 结构化数据。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <span class="badge badge-brand mono">v1.0.0</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 10px;font-size:1.15rem;">梯子Pro (tizipro.top) 全站原创架构正式建成</h2>
+        <ul style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">
+          <li>完成品牌视觉体系（Logo、Favicon、OG 分享图）与 5 套原创网络技术 SVG 原理图解；</li>
+          <li>搭建 10 栏目一级导航与多级专题体系（年度排行榜、稳定、高速、高性价比、便宜、月付、年付、按量、免费试用、高端专线、VPN、Clash、节点测速、品牌库、教程、排障、FAQ）；</li>
+          <li>建立统一 TypeScript 品牌数据库 Schema 与独立品牌详情页模板（遵循零虚构数据规范，待真实品牌资料导入）；</li>
+          <li>上线 2026–2027 年度梯子排行榜支柱长文与首批核心深度专题文章；</li>
+          <li>集成 Pagefind 静态全文搜索、Sitemap、RSS、JSON-LD 结构化数据（开发阶段保持 noindex, nofollow）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

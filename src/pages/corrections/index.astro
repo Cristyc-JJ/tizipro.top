@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="内容纠错与反馈｜梯子Pro (tizipro.top)"
+  description="发现梯子Pro 站内技术参数过期、教程步骤变更或品牌信息需修正？了解我们的内容纠错与核验流程。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '内容纠错' }]} />
+      <h1>内容纠错与更新反馈</h1>
+      <p class="lead">我们欢迎读者对技术细节、客户端版本变更与品牌套餐变动提出纠错建议。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:860px;">
+      <h2>纠错受理范围</h2>
+      <ul>
+        <li>开源客户端（Clash Verge Rev、Mihomo、Shadowrocket、sing-box）新版本界面或配置语法变更；</li>
+        <li>网络协议与线路科普中的技术表述不够严谨之处；</li>
+        <li>已入库品牌的套餐价格、流量倍率、官方域名或退款条款发生变化；</li>
+        <li>站内断链、排版错位或移动端显示异常。</li>
+      </ul>
+      <h2>核验与修正流程</h2>
+      <p>收到有效反馈后，编辑团队将在核实官方发布日志或公开资料后进行修订，并在对应页面更新 <code>updatedAt</code> 时间戳与<a href="/changelog/">全站更新记录</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

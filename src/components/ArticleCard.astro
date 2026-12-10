@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { data, id } = article;
+---
+
+<article class="card card-hover article-card">
+  <div class="article-meta-top">
+    <span class="badge badge-brand">{data.category}</span>
+    {data.isPillar && <span class="badge badge-accent">深度支柱</span>}
+    <span class="meta-time">{data.readingMinutes} 分钟阅读</span>
+  </div>
+
+  <h3 class="article-title">
+    <a href={`/articles/${id}/`}>{data.title}</a>
+  </h3>
+
+  <p class="article-summary">{data.summary}</p>
+
+  <div class="article-footer">
+    <span class="meta-date">更新于 {data.updatedAt}</span>
+    <a href={`/articles/${id}/`} class="read-more">阅读全文 →</a>
+  </div>
+</article>
+
+<style>
+  .article-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .article-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .meta-time,
+  .meta-date {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .article-title {
+    margin: 0 0 10px;
+    font-size: 1.08rem;
+    line-height: 1.4;
+    font-weight: 800;
+  }
+
+  .article-title a {
+    color: var(--ink);
+  }
+
+  .article-title a:hover {
+    color: var(--brand);
+  }
+
+  .article-summary {
+    margin: 0 0 16px;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .article-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .read-more {
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+</style>

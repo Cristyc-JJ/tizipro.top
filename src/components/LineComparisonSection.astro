@@ -1,0 +1,82 @@
+---
+import { getAllBrandsInFixedOrder, LINE_FILTER_CATEGORIES } from '@data/brands';
+
+const brands = getAllBrandsInFixedOrder();
+
+const lineDescriptions: Record<string, string> = {
+  IPLC: '端到端物理层私有专线跨境，绕开常规公网国际出口，主打低抖动与晚高峰稳定。',
+  IEPL: '基于以太网二层的国际专线，兼顾跨境抗拥堵能力与大流量弹性扩容。',
+  BGP: '国内多线 BGP 聚合优化接入，叠加专线备份或 IEPL 组合，主打高性价比。',
+  'IPLC + BGP': '结合多地 BGP 三网接入均衡性与专线跨境传输，覆盖更广泛的运营商网络。',
+  'IPLC / IEPL': '双专线架构互补组合，在电路割接或单线维护时具备更强容灾冗余。',
+  双入口线路: '在接入层提供双入口容灾备援，显著降低单入口波动引发的断流风险。',
+  智能选路线路: '针对移动 4G/5G 蜂窝网络与 Wi-Fi 频繁切换场景优化自动选路体验。',
+};
+---
+
+<div class="grid-3">
+  {LINE_FILTER_CATEGORIES.map((category) => {
+    const matched = brands.filter((b) => b.lineCategory === category);
+    return (
+      <div class="card line-cat-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <span class="badge badge-brand">{category}</span>
+          <span class="mono" style="font-size:0.78rem;color:var(--ink-muted);">{matched.length} 家品牌</span>
+        </div>
+        <p class="line-cat-desc">{lineDescriptions[category]}</p>
+        <div class="line-brand-pills">
+          {matched.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="line-brand-pill">
+              <img src={b.logo} alt={`${b.name} Logo`} width="20" height="20" loading="lazy" />
+              <span>{b.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  })}
+</div>
+
+<style>
+  .line-cat-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .line-cat-desc {
+    margin: 10px 0 14px;
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    flex: 1;
+  }
+
+  .line-brand-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .line-brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .line-brand-pill:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .line-brand-pill img {
+    border-radius: 4px;
+    background: #fff;
+    object-fit: contain;
+  }
+</style>

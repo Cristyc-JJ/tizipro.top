@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <rect width="960" height="360" rx="18" fill="#0F172A"/>
+  <text x="36" y="46" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="22" font-weight="700">代理客户端订阅导入与规则分流工作流</text>
+  <text x="36" y="72" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">适用于 Clash Verge Rev (Mihomo) / Shadowrocket / sing-box / v2rayN</text>
+
+  <g transform="translate(36, 112)">
+    <rect width="180" height="106" rx="12" fill="#1E293B" stroke="#334155"/>
+    <text x="90" y="34" text-anchor="middle" fill="#5EEAD4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">STEP 01</text>
+    <text x="90" y="60" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="700">获取订阅链接</text>
+    <text x="90" y="84" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">HTTPS 订阅 URL</text>
+
+    <path d="M186 53H226" stroke="#2DD4BF" stroke-width="2.5"/>
+    <polygon points="226,48 236,53 226,58" fill="#2DD4BF"/>
+
+    <rect x="240" width="200" height="106" rx="12" fill="#1E293B" stroke="#0D9488"/>
+    <text x="340" y="34" text-anchor="middle" fill="#5EEAD4" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">STEP 02</text>
+    <text x="340" y="60" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="700">客户端拉取配置</text>
+    <text x="340" y="84" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">解析节点列表与规则集</text>
+
+    <path d="M446 53H486" stroke="#2DD4BF" stroke-width="2.5"/>
+    <polygon points="486,48 496,53 486,58" fill="#2DD4BF"/>
+
+    <rect x="500" width="180" height="106" rx="12" fill="#1E293B" stroke="#2563EB"/>
+    <text x="590" y="34" text-anchor="middle" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700">STEP 03</text>
+    <text x="590" y="60" text-anchor="middle" fill="#F8FAFC" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="700">规则引擎分流</text>
+    <text x="590" y="84" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">Rule / Global / Direct</text>
+
+    <path d="M686 35H726" stroke="#10B981" stroke-width="2.5"/>
+    <polygon points="726,30 736,35 726,40" fill="#10B981"/>
+    <rect x="740" y="2" width="148" height="44" rx="10" fill="#064E3B" stroke="#10B981"/>
+    <text x="814" y="29" text-anchor="middle" fill="#ECFDF5" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">国内站点 → 直连</text>
+
+    <path d="M686 78H726" stroke="#38BDF8" stroke-width="2.5"/>
+    <polygon points="726,73 736,78 726,83" fill="#38BDF8"/>
+    <rect x="740" y="56" width="148" height="44" rx="10" fill="#1E3A8A" stroke="#38BDF8"/>
+    <text x="814" y="83" text-anchor="middle" fill="#EFF6FF" font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="700">海外/AI → 代理节点</text>
+  </g>
+
+  <rect x="36" y="256" width="888" height="68" rx="12" fill="#111C33" stroke="#334155"/>
+  <text x="58" y="285" fill="#FDE68A" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">安全提示：</text>
+  <text x="134" y="285" fill="#CBD5E1" font-family="Noto Sans SC, sans-serif" font-size="13">订阅链接包含个人鉴权凭据，切勿粘贴至来源不明的在线订阅转换站点，建议定期在后台重置订阅 Token。</text>
+  <text x="58" y="309" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="12">如遇订阅拉取失败，优先检查系统时间、代理开关状态、DNS 解析或官方最新备用订阅域名。</text>
+</svg>

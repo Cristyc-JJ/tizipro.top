@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="隐私政策｜梯子Pro (tizipro.top)"
+  description="梯子Pro (tizipro.top) 隐私政策：说明本站作为静态内容平台的数据最小化原则、本地主题偏好存储及外部链接提示。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '隐私政策' }]} />
+      <h1>隐私政策</h1>
+      <p class="lead">最后更新：2026-12-10 · 梯子Pro 坚持最小化数据采集原则。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:860px;">
+      <h2>1. 本站性质与零账号收集</h2>
+      <p>梯子Pro（tizipro.top）为纯静态内容与技术知识博客，不要求访客注册账号，不收集用户的姓名、手机号、支付凭据或任何代理订阅链接。</p>
+      <h2>2. 本地存储（LocalStorage）</h2>
+      <p>本站仅在您的浏览器本地保存浅色/深色主题偏好（键名 <code>tizipro-theme</code>），该数据不会上传至任何服务器。</p>
+      <h2>3. 第三方链接</h2>
+      <p>本站部分页面可能包含指向开源软件仓库（如 GitHub）或经核实服务商官网的外部链接。跳转至第三方网站后，适用该第三方网站自身的隐私政策与安全规范。</p>
+    </div>
+  </section>
+</BaseLayout>

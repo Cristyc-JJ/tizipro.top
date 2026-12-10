@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="全站更新日志（Update Log）｜梯子Pro TiziPro"
+  description="记录梯子Pro (tizipro.top) 各阶段架构建设、12家品牌数据库核验、文章扩充与技术 SEO 优化的完整更新日志。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '关于我们', href: '/about/' }, { label: '更新日志' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">E-E-A-T · UPDATE LOG</div>
+      <h1>梯子Pro 全站更新日志</h1>
+      <p class="lead">完整记录网站从初版搭建、12 家品牌入库、V3.0 门户重构到 Phase 04 上线前 SEO 与 45 篇内容矩阵建成的全部演进。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:880px;display:grid;gap:16px;">
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+          <span class="badge badge-brand mono">v4.0.0 · Phase 04</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;">上线前全站 SEO 与内容增长工程完成</h2>
+        <ul style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
+          <li>完成全站现状审计并归档 4 份审计报告至 <code>reports/</code>；</li>
+          <li>在既有 25 篇文章基础上新增 20 篇独立深度文章，原创文章总数达到 45 篇；</li>
+          <li>新增 E-E-A-T 规范页面（<code>/editorial-policy/</code>、<code>/data-methodology/</code>、<code>/update-log/</code>、<code>/correction/</code>），文章页加入 TL;DR 核心摘要框与审核信息栏；</li>
+          <li>优化 Sitemap 过滤排除功能页、升级 <code>robots.txt</code> 抓取声明与 Canonical / JSON-LD 规范。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+          <span class="badge badge-accent mono">v3.1.0</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;">首页居中式 Hero、两层导航与唯一边缘节点重点展示定型</h2>
+        <ul style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
+          <li>确认边缘节点限时年付参考价统一为 ¥89/年；</li>
+          <li>落地两层顶部导航、居中式专业媒体 Hero 与单张边缘节点横向大卡。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+          <span class="badge badge-neutral mono">v1.0–v3.0</span>
+          <span class="mono" style="font-size:0.84rem;color:var(--ink-muted);">2026-12-10</span>
+        </div>
+        <h2 style="margin:0 0 8px;font-size:1.12rem;">全站 Astro 基础架构、12 家品牌库与 V3.0 门户重构</h2>
+        <p style="margin:0;font-size:0.92rem;color:var(--ink-secondary);">
+          完成 12 家机场品牌数据库、12 个真实 Logo、12 套专属封面与线路图解、每 GB 成本比较器、40 问 FAQ 及 9 断点响应式验收。历史明细亦可查阅<a href="/changelog/">归档变更记录</a>。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

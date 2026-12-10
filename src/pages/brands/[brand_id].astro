@@ -1,0 +1,483 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqSection from '@components/FaqSection.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import {
+  BRANDS,
+  DATA_STATUS_META,
+  getRelatedBrands,
+  type Brand,
+} from '@data/brands';
+import { SITE } from '@data/site';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { brand_id: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: Brand;
+}
+
+const { brand } = Astro.props;
+const orderStr = String(brand.order).padStart(2, '0');
+const statusMeta = DATA_STATUS_META[brand.dataStatus];
+const relatedBrands = getRelatedBrands(brand.slug, 3);
+
+const allArticles = await getCollection('articles');
+const relatedArticles = allArticles
+  .filter((a) =>
+    ['iplc-vs-iepl-difference', 'clash-verge-rev-guide', 'budget-15-25-ladder-guide'].includes(a.id)
+  )
+  .slice(0, 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: brand.seoTitle,
+  description: brand.seoDescription,
+  inLanguage: SITE.locale,
+  datePublished: brand.lastVerified,
+  dateModified: brand.lastVerified,
+  author: {
+    '@type': 'Organization',
+    name: `${SITE.name} 编辑部`,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL(SITE.logoMark, SITE.url).toString(),
+    },
+  },
+  image: new URL(brand.cover, SITE.url).toString(),
+  mainEntityOfPage: new URL(`/brands/${brand.slug}/`, SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title={brand.seoTitle}
+  description={brand.seoDescription}
+  ogType="article"
+  ogImage={brand.cover}
+  schemas={[articleSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: '品牌库', href: '/brands/' },
+          { label: `${brand.name} (${brand.englishName})` },
+        ]}
+      />
+
+      <div class="detail-hero-grid">
+        <div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+            <span class="badge badge-brand mono">#{orderStr} {brand.badge ?? '梯子Pro 收录品牌'}</span>
+            <span class="badge badge-accent">{brand.lineCategory}</span>
+            <span class={`badge ${statusMeta.badgeClass}`}>{statusMeta.label}</span>
+          </div>
+
+          <div class="brand-title-row">
+            <img
+              src={brand.logo}
+              alt={`${brand.name} ${brand.englishName} 官方 Logo`}
+              width="60"
+              height="60"
+              class="detail-logo"
+            />
+            <div>
+              <h1 style="margin:0;">{brand.name}（{brand.englishName}）</h1>
+              <p class="brand-pos-line">{brand.positioning}</p>
+            </div>
+          </div>
+
+          <p class="lead" style="margin-top:12px;">{brand.introduction}</p>
+
+          {brand.coupon && (
+            <div class="detail-coupon-bar">
+              <span>参考优惠码：</span>
+              <code class="mono coupon-pill">{brand.coupon}</code>
+              <button type="button" class="copy-coupon-btn" data-copy={brand.coupon}>复制优惠码</button>
+              {brand.couponNote && <span class="coupon-hint">{brand.couponNote}</span>}
+            </div>
+          )}
+
+          <div class="detail-cta-row">
+            <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往{brand.name}官网 →
+            </a>
+            <a href="#plans" class="btn btn-secondary">查看完整套餐</a>
+            <a href="#deep-intro" class="btn btn-secondary">查看品牌介绍</a>
+            <a href="/ladder/ranking/best-2026-2027/" class="btn btn-ghost">返回机场排行榜</a>
+          </div>
+        </div>
+
+        <figure style="margin:0;">
+          <img
+            src={brand.cover}
+            alt={`${brand.name} ${brand.englishName} 品牌封面与核心参数图`}
+            width="960"
+            height="440"
+            class="detail-cover"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Core Specs Grid -->
+      <div class="grid-4" style="margin-bottom:34px;">
+        <div class="card">
+          <div class="spec-k">线路架构</div>
+          <div class="spec-v">{brand.lineType}</div>
+        </div>
+        <div class="card">
+          <div class="spec-k">支持协议</div>
+          <div class="spec-v mono">{brand.protocols.join(' / ')}</div>
+        </div>
+        <div class="card">
+          <div class="spec-k">节点参考 / 倍率</div>
+          <div class="spec-v">{brand.nodeCount}</div>
+          <div class="spec-sub">倍率：{brand.trafficMultiplier}</div>
+        </div>
+        <div class="card">
+          <div class="spec-k">设备限制 / 最近核验</div>
+          <div class="spec-v">{brand.deviceLimit}</div>
+          <div class="spec-sub mono">核验：{brand.lastVerified}</div>
+        </div>
+      </div>
+
+      <!-- Line Architecture Diagram -->
+      <h2 id="architecture">一、线路架构与协议配置</h2>
+      <div class="card" style="padding:16px;margin:16px 0 24px;">
+        <img
+          src={brand.diagram}
+          alt={`${brand.name} ${brand.englishName} 线路架构示意图`}
+          width="960"
+          height="280"
+          loading="lazy"
+          style="width:100%;border-radius:10px;"
+        />
+      </div>
+
+      <div class="grid-2" style="margin-bottom:36px;">
+        <div class="card">
+          <h3 style="margin-top:0;">节点地区覆盖参考</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            {brand.nodeRegions.map((region) => (
+              <span class="badge badge-neutral">{region}</span>
+            ))}
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">主流客户端兼容性</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+            {brand.supportedClients.map((client) => (
+              <span class="badge badge-brand">{client}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Plans Table -->
+      <h2 id="plans">二、{brand.name} 完整套餐与价格对比表</h2>
+      <p style="color:var(--ink-muted);margin:6px 0 14px;font-size:0.92rem;">
+        以下表格展示当前已整理的参考套餐资料，未提供或待核验周期以“—”留空，绝不虚构价格。实际购买与优惠码折扣请以官网实时结算页面为准。
+      </p>
+
+      <div class="table-wrap" style="margin-bottom:34px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>套餐类型</th>
+              <th>流量规格</th>
+              <th>月付</th>
+              <th>季付</th>
+              <th>半年付</th>
+              <th>年付</th>
+              <th>一次性</th>
+              <th>说明与核验状态</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.plans.map((plan) => (
+              <tr>
+                <td><strong>{plan.name}</strong></td>
+                <td><span class="badge badge-neutral">{plan.planType}</span></td>
+                <td>{plan.traffic}</td>
+                <td class="mono">{plan.monthly !== null ? `¥${plan.monthly}` : '—'}</td>
+                <td class="mono">{plan.quarterly !== null ? `¥${plan.quarterly}` : '—'}</td>
+                <td class="mono">{plan.halfYearly !== null ? `¥${plan.halfYearly}` : '—'}</td>
+                <td class="mono">
+                  {plan.status === 'conflict'
+                    ? '¥89 / ¥98 (冲突待核)'
+                    : plan.yearly !== null
+                      ? `¥${plan.yearly}`
+                      : '—'}
+                </td>
+                <td class="mono">{plan.oneTime !== null ? `¥${plan.oneTime}` : '—'}</td>
+                <td style="font-size:0.84rem;color:var(--ink-secondary);">{plan.note ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Differentiated Deep Intro -->
+      <div id="deep-intro" class="prose" style="max-width:920px;margin-bottom:36px;">
+        <h2>三、{brand.name}（{brand.englishName}）深度品牌介绍</h2>
+        {brand.deepSections.map((sec) => (
+          <>
+            <h3>{sec.heading}</h3>
+            {sec.paragraphs.map((p) => <p>{p}</p>)}
+          </>
+        ))}
+      </div>
+
+      <!-- Pros, Limitations, Scenarios -->
+      <h2>四、核心特点、注意事项与适用场景</h2>
+      <div class="grid-3" style="margin:18px 0 36px;">
+        <div class="card">
+          <span class="badge badge-brand">核心特点与优势</span>
+          <ul class="clean-list">
+            {brand.featureList.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber">注意事项与待核验提醒</span>
+          <ul class="clean-list">
+            {brand.limitations.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge badge-accent">推荐适用场景</span>
+          <ul class="clean-list">
+            {brand.scenarios.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Verification Log -->
+      <div class="callout callout-brand" style="margin-bottom:36px;">
+        <div class="section-kicker" style="margin-bottom:6px;">DATA VERIFICATION LOG · 资料核验记录</div>
+        <ul style="margin:0;padding-left:18px;font-size:0.9rem;color:var(--ink-secondary);">
+          {brand.verificationNotes.map((note) => <li>{note}</li>)}
+        </ul>
+      </div>
+
+      <!-- Brand CTA Box -->
+      <div class="card cta-banner" style="margin-bottom:42px;">
+        <div>
+          <h3 style="margin:0 0 6px;">前往 {brand.name}（{brand.englishName}）官网查看实时套餐</h3>
+          <p style="margin:0;font-size:0.9rem;color:var(--ink-secondary);">
+            {brand.coupon ? `参考优惠码：${brand.coupon} · ` : ''}建议首次选择短周期月付实测本地宽带晚高峰表现后再续费。
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            前往{brand.name}官网注册 →
+          </a>
+          <a href="/brands/" class="btn btn-secondary">对比其他 11 家品牌</a>
+        </div>
+      </div>
+
+      <!-- Brand FAQ -->
+      {brand.faq.length > 0 && (
+        <div style="margin-bottom:44px;">
+          <h2>五、{brand.name} 常见问题 FAQ</h2>
+          <div style="margin-top:16px;">
+            <FaqSection
+              items={brand.faq.map((f) => ({ question: f.q, answer: f.a }))}
+              includeSchema={true}
+            />
+          </div>
+        </div>
+      )}
+
+      <!-- Related Brands -->
+      <div style="margin-bottom:44px;">
+        <h2>六、相关机场品牌推荐</h2>
+        <div class="grid-3" style="margin-top:16px;">
+          {relatedBrands.map((rb) => (
+            <a href={`/brands/${rb.slug}/`} class="card card-hover" style="display:block;color:inherit;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+                <img src={rb.logo} alt={`${rb.name} Logo`} width="36" height="36" style="border-radius:8px;border:1px solid var(--border);background:#fff;padding:2px;object-fit:contain;" loading="lazy" />
+                <div>
+                  <strong style="color:var(--ink);">{rb.name}</strong>
+                  <div style="font-size:0.78rem;color:var(--brand);">{rb.lineType}</div>
+                </div>
+              </div>
+              <p style="margin:0;font-size:0.86rem;color:var(--ink-secondary);">{rb.positioning}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Related Knowledge Articles -->
+      {relatedArticles.length > 0 && (
+        <div>
+          <h2>七、相关网络技术与配置指南</h2>
+          <div class="grid-3" style="margin-top:16px;">
+            {relatedArticles.map((art) => (
+              <ArticleCard article={art} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .detail-hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .detail-logo {
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    padding: 4px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand-pos-line {
+    margin: 4px 0 0;
+    color: var(--brand);
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+
+  .detail-cover {
+    width: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+  }
+
+  .detail-coupon-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    border: 1px dashed var(--border-strong);
+    font-size: 0.86rem;
+  }
+
+  .coupon-pill {
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--brand);
+    color: var(--brand);
+    font-weight: 800;
+  }
+
+  .copy-coupon-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .coupon-hint {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+  }
+
+  .detail-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .spec-k {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .spec-v {
+    font-weight: 800;
+    color: var(--ink);
+    font-size: 0.96rem;
+  }
+
+  .spec-sub {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .clean-list {
+    margin: 12px 0 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+    display: grid;
+    gap: 8px;
+  }
+
+  .cta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border: 1.5px solid var(--brand);
+  }
+
+  @media (max-width: 960px) {
+    .detail-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('.copy-coupon-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => {
+          btn.textContent = orig;
+        }, 1500);
+      } catch {}
+    });
+  });
+</script>

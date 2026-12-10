@@ -1,0 +1,389 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqSection from '@components/FaqSection.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { getAllBrandsInFixedOrder, getTopThreeBrands } from '@data/brands';
+import { SITE } from '@data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'articles'>;
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content, headings } = await render(article);
+
+const allArticles = (await getCollection('articles')).sort(
+  (a, b) => new Date(b.data.updatedAt).getTime() - new Date(a.data.updatedAt).getTime()
+);
+const related = allArticles
+  .filter((a) => a.id !== article.id && (data.relatedSlugs.includes(a.id) || a.data.category === data.category))
+  .slice(0, 3);
+const hotArticles = allArticles.filter((a) => a.id !== article.id).slice(0, 5);
+const topThree = getTopThreeBrands();
+const allBrands = getAllBrandsInFixedOrder();
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: data.title,
+  description: data.description,
+  inLanguage: SITE.locale,
+  datePublished: data.publishedAt,
+  dateModified: data.updatedAt,
+  author: {
+    '@type': 'Organization',
+    name: `${SITE.name} 编辑部`,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL(SITE.logoMark, SITE.url).toString(),
+    },
+  },
+  mainEntityOfPage: new URL(`/articles/${article.id}/`, SITE.url).toString(),
+};
+---
+
+<BaseLayout
+  title={data.seoTitle ?? `${data.title}｜${SITE.name}`}
+  description={data.description}
+  ogType="article"
+  ogImage={data.coverImage ?? SITE.ogImage}
+  schemas={[articleSchema]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: '文章归档', href: '/articles/' },
+          { label: data.category, href: '/articles/' },
+          { label: data.title },
+        ]}
+      />
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+        <span class="badge badge-brand">{data.category}</span>
+        {data.isPillar && <span class="badge badge-accent">深度支柱指南</span>}
+        <span class="badge badge-neutral">核心词：{data.primaryKeyword}</span>
+      </div>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:0.84rem;color:var(--ink-muted);">
+        <span>作者：梯子Pro 编辑部</span>
+        <span>发布：{data.publishedAt}</span>
+        <span>更新：{data.updatedAt}</span>
+        <span>预计阅读：{data.readingMinutes} 分钟</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container three-col-layout">
+      <!-- Left Sidebar: Sticky TOC on desktop -->
+      <aside class="left-toc-col" aria-label="文章目录">
+        {toc.length > 0 && (
+          <div class="card sticky-box">
+            <div class="side-title">文章目录</div>
+            <ul class="toc-list">
+              {toc.map((h) => (
+                <li class={h.depth === 3 ? 'toc-sub' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </aside>
+
+      <!-- Center: Main Editorial Prose -->
+      <article class="center-prose-col">
+        {toc.length > 0 && (
+          <details class="mobile-toc card">
+            <summary>展开本文目录（{toc.length} 节）</summary>
+            <ul class="toc-list" style="margin-top:10px;">
+              {toc.map((h) => (
+                <li class={h.depth === 3 ? 'toc-sub' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        {data.coverImage && (
+          <figure style="margin:0 0 24px;">
+            <img
+              src={data.coverImage}
+              alt={data.coverAlt ?? data.title}
+              style="width:100%;border-radius:var(--radius-md);border:1px solid var(--border);"
+            />
+          </figure>
+        )}
+
+        <div class="callout callout-brand" style="margin-top:0;margin-bottom:24px;">
+          <div class="section-kicker" style="margin-bottom:4px;">TL;DR · 核心摘要</div>
+          <p style="margin:0;color:var(--ink);font-size:0.96rem;line-height:1.75;">{data.summary}</p>
+        </div>
+
+        <div class="prose">
+          <Content />
+        </div>
+
+        <!-- Author & Editorial Review Bar (E-E-A-T) -->
+        <div class="card review-meta-bar" style="margin-top:28px;padding:16px 18px;background:var(--bg-subtle);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:0.84rem;color:var(--ink-secondary);">
+            <div>
+              <strong>作者与审核：</strong>梯子Pro 编辑部独立编写与校对 · 最近核验更新 <span class="mono">{data.updatedAt}</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a href="/editorial-policy/">编辑与审核政策</a>
+              <a href="/data-methodology/">数据方法论</a>
+              <a href="/correction/">内容纠错</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contextual Brand Quick Card (single clean module at bottom of prose) -->
+        <div class="card context-brand-box" style="margin-top:32px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <span class="badge badge-brand">梯子Pro 重点品牌直达</span>
+            <a href="/ladder/ranking/" style="font-size:0.84rem;font-weight:700;">查看全部 12 家完整对比 →</a>
+          </div>
+          <div class="grid-3">
+            {topThree.map((b) => (
+              <a href={`/brands/${b.slug}/`} class="mini-brand-tile">
+                <img src={b.logo} alt={`${b.name} Logo`} width="32" height="32" loading="lazy" />
+                <div>
+                  <strong>{b.name}</strong>
+                  <div style="font-size:0.75rem;color:var(--ink-muted);">{b.lineType} · ¥{b.startingMonthlyRef}/月起</div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {data.faq && data.faq.length > 0 && (
+          <div style="margin-top:38px;">
+            <h2>常见问题 FAQ</h2>
+            <FaqSection
+              items={data.faq.map((f) => ({ question: f.q, answer: f.a }))}
+              includeSchema={true}
+            />
+          </div>
+        )}
+
+        {related.length > 0 && (
+          <div style="margin-top:44px;padding-top:28px;border-top:1px solid var(--border);">
+            <h2 style="margin:0 0 16px;">延伸阅读</h2>
+            <div class="grid-3">
+              {related.map((item) => (
+                <ArticleCard article={item} />
+              ))}
+            </div>
+          </div>
+        )}
+      </article>
+
+      <!-- Right Sidebar: Featured Brands, 12-Brand Quick Links, Hot Articles, FAQ -->
+      <aside class="right-side-col" aria-label="相关品牌与专题">
+        <div class="sticky-box">
+          <div class="card" style="margin-bottom:14px;">
+            <div class="side-title">梯子Pro 精选推荐</div>
+            <div style="display:grid;gap:10px;">
+              {topThree.map((b) => (
+                <a href={`/brands/${b.slug}/`} class="side-brand-item">
+                  <img src={b.logo} alt={`${b.name} Logo`} width="28" height="28" loading="lazy" />
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:0.86rem;color:var(--ink);">{b.name}</div>
+                    <div style="font-size:0.74rem;color:var(--ink-muted);">{b.badge} · ¥{b.startingMonthlyRef}/月</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div class="side-title">12 家品牌快捷入口</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              {allBrands.map((b) => (
+                <a href={`/brands/${b.slug}/`} class="brand-chip">{String(b.order).padStart(2, '0')} {b.name}</a>
+              ))}
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div class="side-title">热门深度文章</div>
+            <ul class="toc-list">
+              {hotArticles.map((art) => (
+                <li><a href={`/articles/${art.id}/`}>{art.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="side-title">专题与帮助</div>
+            <ul class="toc-list">
+              <li><a href="/ladder/ranking/">2026–2027 梯子排行榜</a></li>
+              <li><a href="/ladder/dedicated-line/">IPLC / IEPL 专线专题</a></li>
+              <li><a href="/clash/">Clash / Mihomo 客户端专区</a></li>
+              <li><a href="/troubleshooting/">故障排查中心</a></li>
+              <li><a href="/faq/">40 问完整 FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .three-col-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 260px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .sticky-box {
+    position: sticky;
+    top: 84px;
+  }
+
+  .side-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+    font-size: 0.82rem;
+  }
+
+  .toc-list a {
+    color: var(--ink-secondary);
+  }
+
+  .toc-list a:hover {
+    color: var(--brand);
+  }
+
+  .toc-sub {
+    padding-left: 11px;
+    font-size: 0.78rem;
+  }
+
+  .mobile-toc {
+    display: none;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+  }
+
+  .mobile-toc summary {
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--ink);
+  }
+
+  .side-brand-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .side-brand-item:hover {
+    border-color: var(--brand);
+  }
+
+  .side-brand-item img {
+    border-radius: 6px;
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .brand-chip {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink-secondary);
+  }
+
+  .brand-chip:hover {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+
+  .mini-brand-tile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+
+  .mini-brand-tile:hover {
+    border-color: var(--brand);
+  }
+
+  .mini-brand-tile img {
+    border-radius: 6px;
+    background: #fff;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1180px) {
+    .three-col-layout {
+      grid-template-columns: minmax(0, 1fr) 260px;
+    }
+    .left-toc-col {
+      display: none;
+    }
+    .mobile-toc {
+      display: block;
+    }
+  }
+
+  @media (max-width: 880px) {
+    .three-col-layout {
+      grid-template-columns: 1fr;
+    }
+    .right-side-col {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" fill="none">
+  <defs>
+    <linearGradient id="bg-lightyear" x1="0" y1="0" x2="960" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="52%" stop-color="#4338CA"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="440" rx="20" fill="url(#bg-lightyear)"/>
+  <g opacity="0.14" stroke="#67E8F9" stroke-width="1">
+    <path d="M0 110H960M0 220H960M0 330H960"/>
+    <path d="M160 0V440M360 0V440M560 0V440M760 0V440"/>
+  </g>
+  <circle cx="820" cy="110" r="140" fill="#67E8F9" fill-opacity="0.08"/>
+  <circle cx="840" cy="360" r="95" fill="#67E8F9" fill-opacity="0.06"/>
+
+  <rect x="48" y="46" width="290" height="36" rx="18" fill="#0F172A" fill-opacity="0.72" stroke="#67E8F9" stroke-opacity="0.6"/>
+  <text x="68" y="69" fill="#67E8F9" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700">第三推荐 · IPLC 物理专线</text>
+
+  <text x="844" y="88" text-anchor="end" fill="#67E8F9" fill-opacity="0.35" font-family="JetBrains Mono, monospace" font-size="64" font-weight="800">#03</text>
+
+  <text x="48" y="164" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="52" font-weight="900">光年梯</text>
+  <text x="48" y="206" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="22" font-weight="700" letter-spacing="1.2">LIGHTYEAR · TIZIPRO BRAND ARCHIVE</text>
+  <text x="48" y="252" fill="#E2E8F0" font-family="Noto Sans SC, sans-serif" font-size="20" font-weight="500">全程 IPLC 物理专线（可选独享）</text>
+
+  <g transform="translate(48, 296)">
+    <rect width="276" height="92" rx="14" fill="#0F172A" fill-opacity="0.74" stroke="#334155"/>
+    <text x="20" y="34" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">参考价格与计费</text>
+    <text x="20" y="66" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="16" font-weight="700">参考 ¥18/月起 · 可选独享专线</text>
+
+    <rect x="294" width="276" height="92" rx="14" fill="#0F172A" fill-opacity="0.74" stroke="#334155"/>
+    <text x="314" y="34" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">支持协议</text>
+    <text x="314" y="66" fill="#67E8F9" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">VLESS / Trojan / Hysteria 2</text>
+
+    <rect x="588" width="276" height="92" rx="14" fill="#0F172A" fill-opacity="0.74" stroke="#334155"/>
+    <text x="608" y="34" fill="#94A3B8" font-family="Noto Sans SC, sans-serif" font-size="13">节点与设备参考</text>
+    <text x="608" y="66" fill="#FFFFFF" font-family="Noto Sans SC, sans-serif" font-size="15" font-weight="700">参考 120+ 节点 · 1x倍率 · 不限设备</text>
+  </g>
+</svg>

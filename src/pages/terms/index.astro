@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="服务条款｜梯子Pro (tizipro.top)"
+  description="梯子Pro (tizipro.top) 网站使用条款、原创内容版权说明与合理使用规范。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '服务条款' }]} />
+      <h1>服务条款</h1>
+      <p class="lead">最后更新：2026-12-10 · 访问与使用梯子Pro 内容即视为同意以下条款。</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:860px;">
+      <h2>1. 内容定位</h2>
+      <p>本站提供的所有文章、线路原理图解、客户端配置教程与选型指南仅供网络技术学习与信息参考，不构成对任何第三方服务的保证或担保。</p>
+      <h2>2. 原创版权</h2>
+      <p>梯子Pro 站内原创文章、SVG 原理图解与品牌视觉素材均归本站所有。未经授权禁止整站镜像、批量抓取或抹除出处进行商业转载。</p>
+      <h2>3. 合规使用</h2>
+      <p>用户应自觉遵守所在国家及地区的法律法规，合法合规地使用网络技术工具与开源客户端。</p>
+    </div>
+  </section>
+</BaseLayout>

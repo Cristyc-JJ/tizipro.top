@@ -1,0 +1,176 @@
+---
+import { FOOTER_COLUMNS, SITE } from '@data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Column 1: Brand -->
+    <div class="footer-brand">
+      <a href="/" class="footer-logo-link" aria-label={SITE.name}>
+        <img src={SITE.logoMark} alt={`${SITE.name} Logo`} width="38" height="38" />
+        <div>
+          <div class="footer-brand-name">{SITE.name} · {SITE.englishName}</div>
+          <div class="footer-brand-domain">{SITE.domain}</div>
+        </div>
+      </a>
+      <p class="footer-slogan">{SITE.tagline}</p>
+      <p class="footer-desc">{SITE.subtitle}</p>
+      <div class="footer-meta">
+        <span class="badge badge-brand">原创内容架构</span>
+        <span class="badge badge-neutral">最近更新：{SITE.lastUpdated}</span>
+      </div>
+    </div>
+
+    <!-- Column 2: Core Topics -->
+    <div>
+      <h2 class="footer-heading">梯子推荐与选型专题</h2>
+      <ul class="footer-links">
+        {FOOTER_COLUMNS.topics.map((link) => (
+          <li><a href={link.href}>{link.label}</a></li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Column 3: Resources & Governance -->
+    <div>
+      <h2 class="footer-heading">教程、排障与站点规范</h2>
+      <div class="footer-subgrid">
+        <ul class="footer-links">
+          {FOOTER_COLUMNS.resources.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+        <ul class="footer-links">
+          {FOOTER_COLUMNS.compliance.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© 2026–2027 {SITE.name} ({SITE.domain}). 独立中文网络技术与梯子选购内容门户。</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    margin-top: 48px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr 1.3fr;
+    gap: 36px;
+    padding: 52px 20px 40px;
+  }
+
+  .footer-logo-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+  }
+
+  .footer-brand-name {
+    font-weight: 800;
+    font-size: 1.08rem;
+  }
+
+  .footer-brand-domain {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--brand);
+    font-weight: 700;
+  }
+
+  .footer-slogan {
+    margin: 14px 0 6px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .footer-desc {
+    margin: 0 0 14px;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-heading {
+    margin: 0 0 14px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .footer-subgrid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+  }
+
+  .footer-links a {
+    color: var(--ink-muted);
+    font-size: 0.88rem;
+  }
+
+  .footer-links a:hover {
+    color: var(--brand);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    background: var(--bg-subtle);
+    padding: 16px 0;
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-bottom-inner p {
+    margin: 0;
+  }
+
+  .dev-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    font-weight: 700;
+  }
+
+  @media (max-width: 920px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

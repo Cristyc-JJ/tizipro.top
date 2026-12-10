@@ -1,0 +1,62 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+
+const groups = [
+  {
+    title: '按稳定性与速度选型',
+    items: [
+      { label: '2026–2027 年度梯子排行榜', href: '/ladder/ranking/best-2026-2027/', desc: '年度支柱指南：10 维评估体系、线路原理、避坑清单与 FAQ' },
+      { label: '稳定梯子推荐', href: '/ladder/stable/', desc: '晚高峰稳定性、丢包率、抖动与多入口容灾评估标准' },
+      { label: '高速梯子推荐', href: '/ladder/high-speed/', desc: '大带宽吞吐、持续下载速率与 4K 流媒体承载能力' },
+      { label: '高端专线梯子', href: '/ladder/premium/', desc: 'IPLC / IEPL 全专线架构，面向跨境办公与高频 AI 需求' },
+    ],
+  },
+  {
+    title: '按预算与计费周期选型',
+    items: [
+      { label: '高性价比梯子推荐', href: '/ladder/value/', desc: '15–25 元主流预算区间与流量倍率核算指南' },
+      { label: '便宜梯子推荐', href: '/ladder/cheap/', desc: '学生党与低预算避坑准则，识别虚假无限流量' },
+      { label: '月付梯子推荐', href: '/ladder/monthly/', desc: '新手与换机首选策略，先实测晚高峰再决定续费' },
+      { label: '年付梯子推荐', href: '/ladder/annual/', desc: '长期使用前的 7 项风险核查与老牌服务评估' },
+      { label: '按量计费与不限时流量', href: '/ladder/pay-as-you-go/', desc: '低频查资料与备用线路的高效不限时流量方案' },
+      { label: '免费试用与低价体验', href: '/ladder/free-trial/', desc: '区分正规机场试用与公开免费节点的安全边界' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="2026–2027梯子推荐专题总览｜按稳定性、速度、预算与专线分类｜梯子Pro"
+  description="梯子Pro 梯子推荐专题总入口，系统汇总2026–2027年度排行榜、稳定梯子、高速梯子、高性价比梯子、月付/年付、按量计费与IPLC专线选购指南。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '2026–2027梯子推荐' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">专题总入口 · Ladder Hub</div>
+      <h1>2026–2027 梯子推荐全专题导航</h1>
+      <p class="lead">
+        无论你是注重晚高峰不掉线的办公用户、追求 15–25 元高性价比的主力用户，还是只需要按量计费的备用线路，都可以在这里找到对应搜索意图与独立评估标准的专题指南。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {groups.map((group) => (
+        <div style="margin-bottom:40px;">
+          <h2 style="margin:0 0 18px;">{group.title}</h2>
+          <div class="grid-3">
+            {group.items.map((item) => (
+              <a href={item.href} class="card card-hover" style="display:block;color:inherit;">
+                <h3 style="margin:0 0 8px;font-size:1.08rem;color:var(--ink);">{item.label}</h3>
+                <p style="margin:0 0 12px;font-size:0.9rem;color:var(--ink-secondary);">{item.desc}</p>
+                <span style="font-size:0.86rem;font-weight:700;color:var(--brand);">进入专题 →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

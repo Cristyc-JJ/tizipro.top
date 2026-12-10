@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import FaqSection from '@components/FaqSection.astro';
+import { GLOBAL_FAQS } from '@data/faq';
+
+const troubleFaqs = GLOBAL_FAQS.filter((f) => f.category === '故障排查');
+---
+
+<BaseLayout
+  title="梯子故障排查手册：节点超时、订阅失败、DNS异常与晚高峰卡顿解决｜梯子Pro"
+  description="梯子Pro 故障排查手册，覆盖节点全部超时、订阅更新失败、客户端已连但无法上网、晚高峰卡顿、DNS 异常与 AI/流媒体报错的逐步排查方法。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '知识与帮助', href: '/knowledge/' }, { label: '故障排查' }]} />
+      <div class="badge badge-amber" style="margin-top:14px;">TROUBLESHOOTING · 故障排查中心</div>
+      <h1>梯子故障排查手册：快速定位与修复常见网络异常</h1>
+      <p class="lead">
+        遇到“节点全红 Timeout”“订阅拉取报错”或“国内网页变慢”时，按下列步骤 3 分钟定位根因。也可以查看<a href="/help/">完整 8 大故障速查表</a>。
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3" style="margin-bottom:36px;">
+        <a href="/articles/nodes-timeout-troubleshooting/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-amber">高频故障 01</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">节点全部超时（Timeout）</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">系统时间同步、余量核查、关闭代理刷新订阅与热点交叉测试 5 步法。</p>
+        </a>
+        <a href="/articles/subscription-update-failed/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-amber">高频故障 02</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">订阅更新失败 / 导入报错</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">解除代理回环、切换备用订阅域名与本地 YAML 离线导入技巧。</p>
+        </a>
+        <a href="/articles/peak-hour-congestion-analysis/" class="card card-hover" style="display:block;color:inherit;">
+          <span class="badge badge-amber">高频故障 03</span>
+          <h2 style="margin:10px 0 6px;font-size:1.05rem;">晚高峰速度骤降与断流</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--ink-secondary);">避开 01 号拥挤节点、切换协议与评估升级 IPLC/IEPL 专线。</p>
+        </a>
+      </div>
+
+      <h2>故障排查高频问答</h2>
+      <div style="margin-top:16px;">
+        <FaqSection items={troubleFaqs} includeSchema={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

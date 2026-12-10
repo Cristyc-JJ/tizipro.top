@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+---
+
+<BaseLayout
+  title="节点延迟详解：RTT 与 TTFB 有什么区别？如何选低延迟梯子｜梯子Pro"
+  description="深入解释节点延迟（RTT 往返时间）与首字节时间（TTFB）的技术区别，剖析地理物理极限、路由绕路与协议握手对延迟的影响。"
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumb items={[{ label: '节点测速', href: '/nodes/' }, { label: '节点延迟' }]} />
+      <div class="badge badge-brand" style="margin-top:14px;">LATENCY GUIDE · 节点延迟深度解析</div>
+      <h1>节点延迟详解：为什么低 Ping 不一定代表网页秒开？</h1>
+      <p class="lead">
+        理解光速物理极限、TCP/TLS 握手开销与首字节时间（TTFB），用科学方法评估节点的真实响应速度。
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose" style="max-width:900px;">
+      <img src="/images/diagrams/latency-jitter-loss.svg" alt="RTT 延迟与 TTFB 图解" width="960" height="400" />
+      <h2>一、RTT 与 TTFB 的本质区别</h2>
+      <p><strong>RTT（Round-Trip Time）</strong>只衡量单个数据包从本地到达节点并返回的网络往返时间；而 <strong>TTFB（Time to First Byte）</strong>包含本地 DNS 解析、代理握手、落地机房回源目标站点以及目标服务器响应首字节的全过程。日常浏览网页与调用 AI 接口的“快慢体感”主要由 TTFB 决定。</p>
+      <h2>二、光速物理延迟下限参考</h2>
+      <p>光纤中光信号传播速度约为每秒 20 万公里，因此地理距离决定了延迟的物理下限：例如华南到香港通常可达 15–40ms，华东到日本常见 45–80ms，而国内到美国西海岸的物理往返下限也在 120–150ms 左右。如果某服务宣称“美国节点延迟 25ms”，通常测得的只是本地到国内中转入口的伪延迟，而非到达美国的真实 RTT。</p>
+      <p><a href="/nodes/loss/">下一步阅读：节点丢包率与网络抖动深度解析 →</a></p>
+    </div>
+  </section>
+</BaseLayout>
