@@ -414,7 +414,7 @@ export const BRANDS_PART1: Brand[] = [
     oneTimeSummary: null,
     coupon: 'GNT80',
     couponNote: '参考优惠码 GNT80，实际折扣规则请以官网结算页核验为准',
-    registerUrl: 'https://Rumors.gntaff.com/#/?code=5bgItxnH',
+    registerUrl: 'https://gnt001.gntvipaff.cc/#/?code=5bgItxnH',
     featureList: [
       '全程 IPLC 物理专线架构，面向高稳定性与低抖动跨境传输场景',
       '原生支持 VLESS、Trojan 与 Hysteria 2 新一代协议，契合 Mihomo 与 sing-box 现代客户端生态',
@@ -461,7 +461,7 @@ export const BRANDS_PART1: Brand[] = [
     ],
     dataStatus: 'reference',
     verificationNotes: [
-      '注册入口 https://Rumors.gntaff.com/#/?code=5bgItxnH 已检测连通（HTTP 200）',
+      '注册入口 https://gnt001.gntvipaff.cc/#/?code=5bgItxnH 已更新并保留邀请码 5bgItxnH',
       '品牌 Logo 已核实并归档至 /images/brands/lightyear/logo.webp',
       '需核验项：¥89/年 限时年付与常规套餐的节点权限差异、独享私人专线交付细节与优惠码 GNT80 有效期请以官网为准',
     ],
